@@ -1,0 +1,14 @@
+sequenceDiagram
+    accTitle: Session check
+    accDescr: The gateway asks the session service about active sessions. Expired sessions receive 401.
+    participant client as Client
+    participant gateway as Gateway
+    participant session as Session service
+    client->>gateway: GET /session
+    alt Active session
+        gateway->>session: Read sessionId
+        session-->>gateway: Session record
+        gateway-->>client: 200 OK
+    else Expired session
+        gateway-->>client: 401 Unauthorized
+    end

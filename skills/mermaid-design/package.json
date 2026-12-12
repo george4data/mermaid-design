@@ -1,0 +1,26 @@
+{
+  "name": "mermaid-design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "mermaid-design": "./scripts/mermaid-design.mjs"
+  },
+  "scripts": {
+    "test": "node --test ../../tests/unit/*.test.mjs",
+    "test:render": "node --test ../../tests/render/*.test.mjs",
+    "test:package": "node --test ../../tests/package/*.test.mjs"
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "2.0.3",
+    "micromark": "4.0.2"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "mermaid": "12.4.1",
+    "puppeteer": "25.19.0"
+  }
+}

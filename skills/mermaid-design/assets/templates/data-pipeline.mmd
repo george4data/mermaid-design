@@ -1,0 +1,5 @@
+flowchart LR
+    accTitle: Metrics data pipeline
+    accDescr: Collectors send measurements to an aggregator that writes rollups to the metrics store.
+    collector["Collector"] -->|Measurements| aggregate["Aggregate readings"]
+    aggregate -->|Rollups| metrics[("Metrics store")]

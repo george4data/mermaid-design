@@ -1,0 +1,6 @@
+flowchart TB
+    accTitle: Seat assignment
+    accDescr: A confirmed reservation receives a seat. An unconfirmed reservation goes to the waitlist.
+    lookup["Look up reservation"] --> confirmed{"Reservation confirmed?"}
+    confirmed -->|Yes| assign["Assign seat"]
+    confirmed -->|No| waitlist["Join waitlist"]

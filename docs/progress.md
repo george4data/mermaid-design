@@ -1,0 +1,24 @@
+# Implementation status
+
+## 2026-12-12 · Authoring milestone
+
+| Task | Delivered | Verification and remaining work |
+| --- | --- | --- |
+| T01 · Package | Portable skill, locked Node package, help and version, and three test scripts | Isolated install with development dependencies omitted. Invoked the copied helper from an unrelated working directory. |
+| T02 · Skill library | Compact entry point, shared conventions, six blueprint guides, templates, worked examples and support matrix | Skill metadata, links and all 12 library diagrams checked. Paired briefs and fresh-agent acceptance runs are prepared. Independent runs and Markdown-host checks remain pending. |
+| T03 · Markdown integrity | Positioned CommonMark extraction and selection, document-level media diagnostics, read-only helpers | Tests cover lists, quotes, longer fences, CRLF, mixed-case info strings, empty and unclosed fences, and known replacement formats. The targeted-edit test preserves bytes and is idempotent. Image-recovery and ambiguity behavior still need agent exercises. |
+| T04 · Static checks | Versioned JSON, flow and sequence budgets, metadata, source checks and exit codes | Static checks cover supported constructs and report limits. Mermaid syntax validation through the bundled CLI is pending. |
+
+## Checks run
+
+- `npm test` passed all 13 unit tests on Node 24.14.1.
+- `npm run test:package` passed the isolation test with a populated npm cache and browser-free installation.
+- `npm run test:render` passed all 12 fixture renders using Mermaid 12.4.1, Mermaid CLI 12.2.0, Puppeteer 25.19.0 and Chrome 158.0.8127.108. The test parsed each SVG, checked positive bounds and verified accessible title and description references.
+- Inspected local previews for all 12 fixtures with the default theme and plain SVG labels. Flow edge labels can show the connector beneath the label text, and a sequence guard can overlap a lifeline. Record and address these native layout limits during publishing work.
+- The Codex skill validator passed. The README's Mermaid block passed static checks.
+
+The package engine floor is Node 22.13.0. Execution on that version is pending. Token use has not been benchmarked. The entry point has 232 words and routes to one blueprint per new view.
+
+## Next
+
+T05 adds browser readiness and real parser validation to the helper. T06–T10 cover profiles, safe export replacement, icon packs, cloud topology and release evaluation. The optional catalog builder is T11.
