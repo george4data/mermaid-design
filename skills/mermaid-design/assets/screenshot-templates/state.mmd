@@ -1,0 +1,16 @@
+stateDiagram-v2
+    accTitle: Article lifecycle
+    accDescr: State machine showing an article moving from Draft through In Review and Published to Archived, including rejection and revision.
+    direction LR
+    state "Draft · unpublished" as draft
+    state "In Review · awaiting approval" as reviewing
+    state "Published · live on site" as published
+    state "Archived · noindex · hidden · redirect retained" as archived
+    [*] --> draft: CREATE
+    draft --> reviewing: SUBMIT
+    reviewing --> published: APPROVE
+    published --> archived: EXPIRE
+    archived --> [*]: PURGE
+    reviewing --> draft: REJECT · REVISE
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
+    class published focal

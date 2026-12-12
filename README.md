@@ -4,6 +4,8 @@ Mermaid Design gives agents six reusable patterns for editable diagrams. A compa
 
 This is the authoring milestone. It includes the skill, templates, worked examples and a read-only checker for Markdown structure and common flowchart and sequence conventions.
 
+[Browse the six core blueprints](gallery/README.md#core-blueprints) or [explore the 54 upstream screenshot templates](gallery/README.md#screenshot-templates).
+
 ## Use the skill
 
 Copy [skills/mermaid-design](skills/mermaid-design/) to a skill directory your agent already discovers, or give the agent the path to its [SKILL.md](skills/mermaid-design/SKILL.md). For authoring and review, an agent and a text editor are enough.
@@ -67,6 +69,6 @@ Run these from `skills/mermaid-design/` after installing the locked development 
 
 - `npm test` runs extraction, source, CLI and catalog tests.
 - `npm run test:package` copies the skill into a clean directory and verifies an offline, production-only install using the npm cache populated at setup.
-- `npm run test:render` uses local Chrome to render all six templates and all six worked examples. Set `PUPPETEER_EXECUTABLE_PATH` to a compatible browser.
+- `npm run test:render` uses local Chrome to render the core blueprints and the upstream screenshot templates. Set `PUPPETEER_EXECUTABLE_PATH` to a compatible browser.
 
 See the [support matrix](docs/support.md), [evaluation briefs](evals/briefs.md) and [implementation status](docs/progress.md).

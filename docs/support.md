@@ -18,3 +18,5 @@ Mermaid Design adapts the blueprint selection, consistent visual roles, density 
 | Polar, heatmap, unit grid, axonometric, exploded, pyramid/funnel, circular flywheel, waterfall, scatter, SBGN and DP security matrix | Unsuitable for this starter library. |
 
 The shared conventions carry through host-default visuals. Exact coordinates, connector bends, font metrics and branded assets depend on the renderer and destination. This milestone tests native flows and sequences locally with plain labels. Markdown-host and independent agent comparisons are pending.
+
+The [screenshot templates](../gallery/README.md#screenshot-templates) also offer individually render-tested examples of the deferred and bespoke types. Those examples can be adapted as standalone Mermaid source. The table describes coverage by the six core blueprints.

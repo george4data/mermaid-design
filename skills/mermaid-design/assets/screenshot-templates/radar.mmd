@@ -1,0 +1,13 @@
+radar-beta
+    accTitle: Storage backends · Capability radar
+    accDescr: Radar chart comparing MinIO, Amazon S3, Ceph, and Google Cloud Storage across five storage capabilities.
+    axis small["Small-file handling"], large["Large-object reads"], write["Write throughput"]
+    axis ops["Operational simplicity"], iceberg["Iceberg integration"]
+    curve minio["MinIO · recommended"]{9, 8, 9, 9, 9}
+    curve s3["Amazon S3"]{6, 10, 9, 5, 8}
+    curve ceph["Ceph"]{7, 7, 7, 4, 6}
+    curve gcs["Google Cloud Storage"]{6, 9, 8, 6, 7}
+    graticule polygon
+    ticks 5
+    min 0
+    max 10

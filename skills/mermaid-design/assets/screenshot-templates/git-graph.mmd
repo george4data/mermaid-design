@@ -1,0 +1,18 @@
+gitGraph
+    accTitle: 1.2.0 release train
+    accDescr: Main on top. A billing feature merges, main moves one column, release/1.2 is cut from that later commit, a timeout hotfix lands on that branch, v1.2.0 is tagged, and that commit is merged back to main.
+    commit id: "c0"
+    branch "feat/billing" order: 2
+    checkout "feat/billing"
+    commit id: "c1"
+    commit id: "c2"
+    checkout main
+    merge "feat/billing" id: "merge"
+    commit id: "c3"
+    branch "release/1.2" order: 1
+    checkout "release/1.2"
+    commit id: "cut"
+    commit id: "hotfix" type: HIGHLIGHT
+    commit id: "r1" type: HIGHLIGHT tag: "v1.2.0"
+    checkout main
+    merge "release/1.2" id: "m2"

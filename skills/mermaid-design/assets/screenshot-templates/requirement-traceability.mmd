@@ -1,0 +1,28 @@
+---
+title: "Illustrative requirement traceability"
+---
+block
+    %% Three illustrative requirements trace from source notes to design elements and verification checks. The last requirement has no linked verification and is visibly marked as open.
+    %% Space tracks leave room for the connectors.
+    columns 23
+    r1c1["SOURCE"]:5 space r1c2["REQUIREMENT"]:5 space r1c3["SATISFIED BY"]:5 space r1c4["VERIFIED BY"]:5
+    r2c1["SRC-01 · Review brief §1"]:5 space r2c2["REQ-01 · Retain decision source"]:5 space r2c3["DES-01 · Decision record"]:5 space r2c4["TST-01 · Source link check"]:5
+    r3c1["SRC-02 · Review brief §2"]:5 space r3c2["REQ-02 · Show missing evidence"]:5 space r3c3["DES-02 · Coverage report"]:5 space r3c4["TST-02 · Gap display check"]:5
+    r4c1["SRC-03 · Review brief §3"]:5 space r4c2["REQ-03 · Export trace IDs"]:5 space r4c3["DES-03 · Trace export"]:5 space r4c4["OPEN GAP · No verification linked"]:5
+    r2c1 --> r2c2
+    r2c2 --> r2c3
+    r2c3 --> r2c4
+    r3c1 --> r3c2
+    r3c2 --> r3c3
+    r3c3 --> r3c4
+    r4c1 --> r4c2
+    r4c2 --> r4c3
+
+    classDef head fill:#e9ebef,stroke:#bfc0c0,color:#2d3142,font-weight:bold
+    class r1c1,r1c2,r1c3,r1c4 head
+    classDef plain fill:#ffffff,stroke:#4f5d75,color:#2d3142
+    class r2c1,r2c2,r2c3,r3c1,r3c2,r3c3,r4c1,r4c2,r4c3 plain
+    classDef green fill:#e6ece2,stroke:#7c8f6f,color:#2d3142
+    class r2c4,r3c4 green
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
+    class r4c4 focal

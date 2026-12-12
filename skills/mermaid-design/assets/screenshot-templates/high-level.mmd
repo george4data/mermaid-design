@@ -1,0 +1,49 @@
+flowchart LR
+    accTitle: High-level architecture · End-to-end stack
+    accDescr: Architecture diagram showing data sources moving through Apache NiFi and MinIO into Trino, data modeling, and Superset dashboards, with Airflow orchestration.
+    subgraph sources["DATA SOURCES"]
+        web["`**WEB**
+    Census · Survey · Admin`"]:::external
+        ftp["`**FTP**
+    Census · Business`"]:::external
+        db["`**DB Connection**
+    CDC · SQL · API`"]:::external
+        legacy["`**Legacy System**
+    Trade data`"]:::external
+    end
+    subgraph k8s["Kubernetes"]
+        airflow["`**Orchestration / Workflow Automation**
+    Apache Airflow`"]:::subtle
+        nifi["`**Apache NiFi**
+    Collect · route · transform`"]
+        trino["`**Trino**
+    SQL · data virtualization`"]
+        minio[("`**MinIO / S3**
+    Object store · S3-API`")]:::focal
+        model["`**Data Modeling**
+    Notebook · Python · R`"]
+        dashboards["`**Dashboards**
+    Superset · reports`"]
+        identity["`**Identity Manager**
+    Active Directory`"]:::subtle
+        airflow -.-> nifi
+        airflow -.-> trino
+        airflow -.-> model
+        nifi --> trino
+        nifi --> minio
+        trino --> minio
+        minio -.-> trino
+        trino --> model
+        minio --> model
+        model --> dashboards
+    end
+    web --> nifi
+    ftp --> nifi
+    db --> nifi
+    legacy --> nifi
+    linkStyle 4,8 stroke:#bf4520,stroke-width:2px
+
+    classDef default fill:#ffffff,stroke:#4f5d75,color:#2d3142
+    classDef external fill:#f5f5f5,stroke:#7a8399,color:#2d3142,stroke-dasharray:4 3
+    classDef subtle fill:#f0f0f1,stroke:#9c9fab,color:#2d3142
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px

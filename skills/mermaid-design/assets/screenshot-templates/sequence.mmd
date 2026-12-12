@@ -1,0 +1,13 @@
+sequenceDiagram
+    accTitle: Article request, cold cache
+    accDescr: Sequence diagram showing a cold-cache article request moving from reader and browser through Cloudflare to an Astro origin and analytics beacon.
+    participant reader as Reader · Browser
+    participant cdn as Cloudflare · Pages cache
+    participant astro as Astro Origin · SSR + MDX
+    participant analytics as Analytics · Beacon
+    reader->>+cdn: GET /ARTICLES/SLUG
+    cdn->>+astro: CACHE MISS · ORIGIN
+    astro->>astro: RENDER MDX
+    astro-->>-cdn: 200 · HTML + MAX-AGE
+    cdn-->>-reader: 200 · EDGE-CACHED
+    reader--)analytics: PAGEVIEW BEACON

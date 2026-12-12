@@ -1,0 +1,16 @@
+---
+title: "Good design · Desirable × Feasible × Viable"
+---
+venn-beta
+    %% Venn diagram showing desirable, feasible, and viable product qualities intersecting at shippable.
+    set Feasible
+    set Viable
+    set Desirable
+    union Desirable,Feasible:4
+    union Desirable,Viable:4
+    union Feasible,Viable:4
+    union Desirable,Feasible,Viable["Shippable"]:2.05
+    style Desirable fill:#2d3142, fill-opacity:0.04, stroke:#2d3142, stroke-width:1, color:#2d3142
+    style Feasible fill:#4f5d75, fill-opacity:0.05, stroke:#4f5d75, stroke-width:1, color:#2d3142
+    style Viable fill:#5a6580, fill-opacity:0.05, stroke:#5a6580, stroke-width:1, color:#2d3142
+    style Desirable,Feasible,Viable fill:#2d3142, color:#ffffff

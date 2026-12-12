@@ -1,0 +1,15 @@
+flowchart LR
+    accTitle: Product launch · fourteen months
+    accDescr: Timeline showing product milestones from the first post in February 2025 through three design versions and the schematic skill in April 2026.
+    first["FEB 2025 · First post"]
+    v1["APR 2025 · Design v1"]
+    v2["SEP 2025 · Design v2 · typography pass"]
+    v3["JAN 2026 · Design v3 · complexity budget"]:::focal
+    skill["APR 2026 · NOW · Schematic skill · eight diagram types"]:::focal
+    first ---> v1
+    v1 ------> v2
+    v2 -----> v3
+    v3 ----> skill
+
+    classDef default fill:#ffffff,stroke:#4f5d75,color:#2d3142
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px

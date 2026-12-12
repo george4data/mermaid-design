@@ -1,0 +1,20 @@
+---
+title: "Checkout p99 latency · Root-cause fishbone"
+---
+ishikawa-beta
+    %% Fishbone diagram tracing a checkout latency incident to five candidate cause categories, with a missing database index under Data confirmed as the root cause.
+    Checkout p99 latency · 4x for 90 minutes
+        DEPLOY
+            canary skipped
+            config drift
+        DATA
+            index missing on orders.created_at · confirmed root cause
+            table 3x forecast
+        RUNTIME
+            connection pool cap 20
+            GC pauses
+        OBSERVABILITY
+            no p99 alert
+            dashboard sampled at 5m
+        PEOPLE
+            on-call handover mid-incident

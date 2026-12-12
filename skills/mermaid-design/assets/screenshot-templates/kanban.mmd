@@ -1,0 +1,20 @@
+---
+title: "Platform team board · Kanban"
+---
+kanban
+    %% Kanban board showing a platform team's work-in-progress across backlog, in-progress, review, and done columns, with the in-progress column over its WIP limit and one blocked card awaiting a vendor maintenance window.
+    backlog[Backlog · 3]
+        rate[API rate limiting]@{ ticket: AVA-201, assigned: priya }
+        terraform[Terraform module cleanup]@{ ticket: AVA-205, assigned: leo }
+        docs[Onboarding docs refresh]@{ ticket: AVA-209, assigned: maya }
+    progress[In progress · 4/3 · over WIP limit]
+        postgres[Postgres 16 upgrade · blocked]@{ ticket: AVA-118, assigned: sam, priority: Very High }
+        k8s[K8s node pool migration]@{ ticket: AVA-142, assigned: priya }
+        token[Auth token rotation]@{ ticket: AVA-150, assigned: leo }
+        dashboards[Observability dashboards]@{ ticket: AVA-161, assigned: dara }
+    review[Review · 2/3]
+        flags[Feature flag cleanup]@{ ticket: AVA-176, assigned: nadia }
+        sso[Vendor SSO integration · waiting]@{ ticket: AVA-183, assigned: sam }
+    done[Done · 2]
+        retention[Log retention policy]@{ ticket: AVA-090, assigned: leo }
+        cache[CI cache warmup]@{ ticket: AVA-097, assigned: maya }

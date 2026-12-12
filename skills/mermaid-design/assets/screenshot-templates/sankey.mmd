@@ -1,0 +1,17 @@
+---
+title: "CI compute budget · a month of pipeline minutes"
+---
+sankey
+    %% Sankey diagram showing 12,000 monthly CI minutes splitting into unit test, E2E, build, and lint stages, then merging into passed, failed, and flaked outcomes, with the flaky-rerun path highlighted as the one accent flow.
+    CI minutes,Unit tests,5200
+    CI minutes,E2E,4000
+    CI minutes,Build,2000
+    CI minutes,Lint,800
+    Unit tests,Flaked,800
+    Unit tests,Passed,4400
+    E2E,Flaked,200
+    E2E,Passed,3800
+    Build,Passed,800
+    Build,Failed,1200
+    Lint,Passed,400
+    Lint,Failed,400

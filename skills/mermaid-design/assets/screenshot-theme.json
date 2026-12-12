@@ -1,0 +1,44 @@
+{
+  "theme": "base",
+  "look": "classic",
+  "securityLevel": "strict",
+  "htmlLabels": false,
+  "fontFamily": "Arial, sans-serif",
+  "xyChart": {
+    "width": 880,
+    "height": 440,
+    "showDataLabel": true,
+    "showDataLabelOutsideBar": true
+  },
+  "quadrantChart": {
+    "chartWidth": 760,
+    "chartHeight": 470
+  },
+  "sankey": {
+    "linkColor": "#a3a8b3"
+  },
+  "themeCSS": ".bar-plot-0 rect { fill: #d9dbe0; stroke: #7a8399; stroke-width: 1px; } .bar-plot-0 rect:nth-of-type(5) { fill: #faeae3; stroke: #bf4520; } .bar-plot-0 text { font-size: 13px; } .links > .link:nth-child(5) > path, .links > .link:nth-child(7) > path { stroke: #bf4520; } rect.treemapSection, rect.treemapSectionHeader { fill: #f5f5f5; stroke: #bfc0c0; } rect.treemapLeaf { fill: #d9dbe0; fill-opacity: 1; stroke: #bfc0c0; stroke-width: 1; } .asiax > rect.treemapLeaf { fill: #faeae3; stroke: #bf4520; } .edgeLabel rect { opacity: 1; }",
+  "themeVariables": {
+    "background": "#f5f5f5",
+    "mainBkg": "#ffffff",
+    "primaryColor": "#ffffff",
+    "primaryTextColor": "#2d3142",
+    "primaryBorderColor": "#4f5d75",
+    "secondaryColor": "#e9ebf1",
+    "tertiaryColor": "#f0f0f1",
+    "lineColor": "#4f5d75",
+    "textColor": "#2d3142",
+    "edgeLabelBackground": "#f5f5f5",
+    "clusterBkg": "#f0f0f1",
+    "clusterBorder": "#bfc0c0",
+    "cScale0": "#bf4520",
+    "cScale1": "#7c8f6f",
+    "cScale2": "#5e7a9b",
+    "cScale3": "#b8915a",
+    "quadrant2Fill": "#faeae3",
+    "quadrantPointFill": "#4f5d75",
+    "xyChart": {
+      "plotColorPalette": "#bf4520, #7c8f6f, #5e7a9b"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import test from 'node:test';
+import { pathToFileURL } from 'node:url';
+
+const skill = new URL('../../skills/mermaid-design/', import.meta.url);
+const templates = new URL('assets/screenshot-templates/', skill);
+const require = createRequire(new URL('package.json', skill));
+const connectorCounts = new Map([
+  ['data-flow', 4],
+  ['event-modeling', 6],
+  ['medallion', 4],
+  ['process', 7],
+  ['requirement-traceability', 8],
+  ['swimlane', 6],
+]);
+
+test('renders all upstream screenshot templates with the local theme', { timeout: 180000 }, async t => {
+  const { default: puppeteer } = await import(pathToFileURL(require.resolve('puppeteer')));
+  const { renderMermaid } = await import(pathToFileURL(require.resolve('@mermaid-js/mermaid-cli')));
+  const browser = await puppeteer.launch({ headless: true, args: ['--disable-background-networking'] });
+  t.after(() => browser.close());
+  const inspection = await browser.newPage();
+  await inspection.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });
+  const config = JSON.parse(await readFile(new URL('assets/screenshot-theme.json', skill), 'utf8'));
+  const options = { mermaidConfig: config, fontEmbed: false, backgroundColor: '#f5f5f5', viewport: { width: 1280, height: 800 } };
+  const files = (await readdir(templates)).filter(name => name.endsWith('.mmd')).sort();
+  assert.equal(files.length, 54);
+  t.diagnostic(await browser.version());
+
+  for (const file of files) {
+    const name = file.slice(0, -4);
+    await t.test(name, async () => {
+      const source = await readFile(new URL(file, templates), 'utf8');
+      const result = await renderMermaid(browser, source, 'svg', { ...options, svgId: name });
+      const svg = new TextDecoder().decode(result.data);
+      const info = await inspection.evaluate(svgSource => {
+        const doc = new DOMParser().parseFromString(svgSource, 'image/svg+xml');
+        const root = doc.documentElement;
+        return {
+          svg: root.localName === 'svg',
+          labels: [...root.querySelectorAll('text, foreignObject')].filter(label => label.textContent.trim()).length,
+          bounds: root.getAttribute('viewBox')?.trim().split(/\s+/).map(Number),
+          error: Boolean(root.querySelector('.error-icon, .error-text')),
+        };
+      }, svg);
+      assert.ok(info.svg);
+      assert.ok(info.bounds?.[2] > 0 && info.bounds?.[3] > 0);
+      assert.ok(info.labels > 0);
+      assert.equal(info.error, false);
+      if (name === 'pyramid') {
+        const widths = await inspection.evaluate(svgSource => {
+          const doc = new DOMParser().parseFromString(svgSource, 'image/svg+xml');
+          return ['apex', 'guides', 'essays', 'posts'].map(id =>
+            Number(doc.getElementById('pyramid-' + id)?.querySelector('rect')?.getAttribute('width')));
+        }, svg);
+        assert.ok(widths.every((width, index) => width > (widths[index - 1] ?? 0)), widths.join(', '));
+      }
+      const title = source.match(/^ +accTitle: (.+)$/m)?.[1];
+      const description = source.match(/^ +accDescr: (.+)$/m)?.[1];
+      if (title && description) {
+        assert.equal(result.title, title);
+        assert.equal(result.desc, description);
+      } else {
+        assert.match(source, /^---\ntitle: ".+"\n---\n/);
+        assert.match(source, /^ +%% \S/m);
+      }
+
+      const connectorCount = connectorCounts.get(name);
+      const previewDirectory = process.env.MERMAID_UPSTREAM_PREVIEWS;
+      if (connectorCount || previewDirectory || name === 'journey' || name === 'venn') await inspection.setContent(svg);
+
+      if (name === 'journey') {
+        const { markerCount, segmentCount, connections, ruleCount, outlinedLabels } = await inspection.evaluate(() => {
+          const markers = [...document.querySelectorAll('svg g.node > circle')]
+            .map(circle => circle.getBoundingClientRect()).sort((left, right) => left.x - right.x);
+          const paths = [...document.querySelectorAll('svg path.flowchart-link')];
+          const trend = paths.filter(path => path.classList.contains('edge-thickness-thick'));
+          const rules = paths.filter(path => !path.classList.contains('edge-thickness-thick'));
+          const endpoints = path => {
+            const matrix = path.getScreenCTM();
+            return [0, path.getTotalLength()].map(length => path.getPointAtLength(length).matrixTransform(matrix));
+          };
+          const ends = trend.map(endpoints);
+          const touches = (marker, point) => Math.hypot(point.x - (marker.x + marker.width / 2),
+            point.y - (marker.y + marker.height / 2)) <= marker.width / 2 + 2;
+          const connections = markers.slice(1).map((next, index) => ends.some(([start, end]) =>
+            touches(markers[index], start) && touches(next, end)));
+          const ruleCount = rules.map(endpoints).filter(([start, end]) => Math.abs(start.y - end.y) < 1).length;
+          const outlinedLabels = [...document.querySelectorAll('svg g.node > rect')]
+            .filter(rect => getComputedStyle(rect).stroke !== 'none')
+            .map(rect => rect.parentElement.textContent.trim());
+          return { markerCount: markers.length, segmentCount: ends.length, connections, ruleCount, outlinedLabels };
+        });
+        assert.equal(markerCount, 5);
+        assert.equal(segmentCount, 4);
+        assert.deepEqual(connections, [true, true, true, true]);
+        assert.equal(ruleCount, 6);
+        assert.deepEqual(outlinedLabels, ['NO WARNING AT 80%', 'PRICING PAGE IS 3 CLICKS AWAY']);
+      }
+
+      if (name === 'venn') {
+        const { setLabels, centerText, centerFill, labelFits } = await inspection.evaluate(() => {
+          const setLabels = Object.fromEntries([...document.querySelectorAll('g.venn-circle > text')]
+            .map(label => [label.textContent.trim(), getComputedStyle(label).fill]));
+          const label = [...document.querySelectorAll('g.venn-intersection > text')]
+            .find(element => element.textContent.trim() === 'Shippable');
+          const overlap = label.parentElement.querySelector('path');
+          const { x, y, width, height } = label.getBBox();
+          const corners = [new DOMPoint(x, y), new DOMPoint(x + width, y),
+            new DOMPoint(x, y + height), new DOMPoint(x + width, y + height)];
+          return {
+            setLabels,
+            centerText: getComputedStyle(label).fill,
+            centerFill: getComputedStyle(overlap).fill,
+            labelFits: corners.every(point => overlap.isPointInFill(point)),
+          };
+        });
+        assert.deepEqual(setLabels, {
+          Desirable: 'rgb(45, 49, 66)', Feasible: 'rgb(45, 49, 66)', Viable: 'rgb(45, 49, 66)',
+        });
+        assert.equal(centerText, 'rgb(255, 255, 255)');
+        assert.equal(centerFill, 'rgb(45, 49, 66)');
+        assert.ok(labelFits, 'Shippable fits inside the dark overlap');
+      }
+
+      if (name === 'medallion') {
+        const { cards, archiveHeader } = await inspection.evaluate(() => ({
+          cards: [...document.querySelectorAll('g.cluster > rect')].map(rect => {
+            const { y, width, height } = rect.getBBox();
+            return { y, width, height };
+          }),
+          archiveHeader: getComputedStyle(document.querySelector('g.node.archiveHead > rect')).fill,
+        }));
+        assert.equal(cards.length, 5);
+        for (const dimension of ['y', 'width', 'height']) {
+          const values = cards.map(card => card[dimension]);
+          assert.ok(Math.max(...values) - Math.min(...values) <= 1, `Uneven medallion ${dimension}: ${values.join(', ')}`);
+        }
+        assert.equal(archiveHeader, 'rgb(186, 198, 214)');
+      }
+
+      if (connectorCount) {
+        const { lengths, overlaps } = await inspection.evaluate(() => {
+          const root = document.querySelector('svg');
+          const paths = [...root.querySelectorAll('path.flowchart-link[marker-end]')];
+          const boxes = [...root.querySelectorAll('g.node > rect')].map(node => node.getBoundingClientRect());
+          const labels = [...root.querySelectorAll('g.edgeLabel')].filter(label => label.textContent.trim());
+          const overlaps = labels.filter(label => {
+            const rect = label.getBoundingClientRect();
+            return boxes.some(box => Math.min(box.right, rect.right) - Math.max(box.left, rect.left) > 2 &&
+              Math.min(box.bottom, rect.bottom) - Math.max(box.top, rect.top) > 2);
+          }).map(label => label.textContent.trim());
+          return { lengths: paths.map(path => path.getTotalLength()), overlaps };
+        });
+        assert.equal(lengths.length, connectorCount);
+        assert.ok(lengths.every(length => length >= 24), `Cramped connectors: ${lengths.join(', ')}`);
+        assert.deepEqual(overlaps, []);
+      }
+
+      if (previewDirectory) {
+        const graphic = await inspection.$('svg');
+        const png = await graphic.screenshot();
+        await writeFile(join(previewDirectory, name + '.png'), png);
+      }
+    });
+  }
+});

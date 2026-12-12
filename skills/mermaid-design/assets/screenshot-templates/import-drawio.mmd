@@ -1,0 +1,35 @@
+flowchart LR
+    accTitle: Order platform — request path
+    accDescr: Architecture diagram showing web and mobile clients entering through an API Gateway, then reaching authentication, orders, Postgres, object storage, and Redis.
+    subgraph edge["EDGE"]
+        web(["Web App"]):::external
+        mobile(["Mobile App"]):::external
+    end
+    subgraph core["CORE SERVICES"]
+        gateway["`**API Gateway**
+    single entry point`"]:::focal
+        auth["`**Auth Service**
+    token check`"]
+        orders["`**Orders Service**
+    order write`"]
+    end
+    subgraph stores["DATA"]
+        pg[("`**Postgres**
+    orders`")]:::store
+        object[("`**Object Store**
+    archive`")]:::store
+        redis[("`**Redis**
+    sessions`")]:::store
+    end
+    web -->|HTTPS| gateway
+    mobile -->|HTTPS| gateway
+    gateway -->|VERIFY| auth
+    gateway -->|ROUTE| orders
+    orders -->|SQL| pg
+    orders -.->|ARCHIVE| object
+    auth -.->|CACHE| redis
+
+    classDef default fill:#ffffff,stroke:#4f5d75,color:#2d3142
+    classDef external fill:#f5f5f5,stroke:#7a8399,color:#2d3142,stroke-dasharray:4 3
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
+    classDef store fill:#e9ebf1,stroke:#4f5d75,color:#2d3142

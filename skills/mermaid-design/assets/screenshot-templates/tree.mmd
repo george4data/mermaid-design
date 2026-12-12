@@ -1,0 +1,28 @@
+flowchart TB
+    accTitle: Claude Code skill taxonomy
+    accDescr: Tree diagram showing a Skills root branching into Design, Engineering, and Research categories and their leaf skills.
+    root_node["Skills"]:::focal
+    design["`**Design**
+    ui · visual · ux`"]
+    engineering["`**Engineering**
+    ship · review · test`"]
+    research["`**Research**
+    investigate · analyze`"]
+    polish["`**polish**
+    align · space · rhythm`"]:::subtle
+    critique["`**critique**
+    hierarchy · density`"]:::subtle
+    review["`**review**
+    pre-land diff · sql`"]:::subtle
+    ship["`**ship**
+    merge · deploy · verify`"]:::subtle
+    investigate["`**investigate**
+    root cause · evidence`"]:::subtle
+    root_node --- design & engineering & research
+    design --- polish & critique
+    engineering --- review & ship
+    research --- investigate
+
+    classDef default fill:#ffffff,stroke:#4f5d75,color:#2d3142
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
+    classDef subtle fill:#f0f0f1,stroke:#9c9fab,color:#2d3142
