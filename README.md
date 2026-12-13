@@ -1,16 +1,72 @@
 # Mermaid Design
 
-Mermaid Design gives agents six reusable patterns for editable diagrams. A compact skill entry point routes each request to the shared style guide and one relevant blueprint. Markdown output stays in complete native Mermaid fences.
+Mermaid Design gives agents six core blueprints and 54 editorial-themed Mermaid templates for editable diagrams. A compact skill entry point routes each request to the shared style guide and the matching blueprint or template. Markdown output stays in complete native Mermaid fences, with optional standalone SVG generators and a read-only static checker.
 
-This is the authoring milestone. It includes the skill, templates, worked examples and a read-only checker for Markdown structure and common flowchart and sequence conventions.
+[Browse the six core blueprints](gallery/blueprints/) or [explore the 54 themed templates](gallery/) (each on its own page with a sample LLM prompt).
 
-[Browse the six core blueprints](gallery/blueprints/) or [explore the 54 upstream screenshot templates](gallery/).
+## Install
+
+This repository ships native plugin and marketplace manifests for **Claude Code** (`.claude-plugin/`), **OpenAI Codex** (`.codex-plugin/` and `.agents/plugins/`), and **Antigravity** (`plugin.json`), all pointing to [skills/mermaid-design](skills/mermaid-design/).
+
+### Claude Code
+
+Inside a Claude Code session:
+
+~~~text
+/plugin marketplace add george4data/mermaid-design
+/plugin install mermaid-design@mermaid-design
+~~~
+
+Or from your terminal:
+
+~~~sh
+claude plugin marketplace add george4data/mermaid-design
+claude plugin install mermaid-design@mermaid-design
+~~~
+
+To install only the standalone skill without the plugin wrapper, copy `skills/mermaid-design` into `~/.claude/skills/mermaid-design` (global) or `.claude/skills/mermaid-design` (project).
+
+### OpenAI Codex
+
+From your terminal:
+
+~~~sh
+codex plugin marketplace add george4data/mermaid-design
+codex plugin add mermaid-design@mermaid-design
+~~~
+
+To install only the standalone skill, copy `skills/mermaid-design` into `~/.codex/skills/mermaid-design` (global) or `.agents/skills/mermaid-design` (project).
+
+### Antigravity (`agy`)
+
+Install with the `agy` CLI from a local clone:
+
+~~~sh
+git clone https://github.com/george4data/mermaid-design.git /tmp/mermaid-design
+agy plugin install /tmp/mermaid-design
+~~~
+
+Or clone directly into Antigravity's plugin discovery root:
+
+~~~sh
+git clone https://github.com/george4data/mermaid-design.git ~/.gemini/config/plugins/mermaid-design
+~~~
+
+For a project-scoped install, copy `skills/mermaid-design` into `.agents/skills/mermaid-design` (or clone the repo into `.agents/plugins/mermaid-design`). If you already installed the plugin in Claude Code, you can also import it via `agy plugin import claude`.
+
+### Universal (`npx skills`)
+
+Install the skill across supported agents (Claude Code, Codex, Antigravity, and others):
+
+~~~sh
+npx skills add george4data/mermaid-design
+~~~
 
 ## Use the skill
 
-Copy [skills/mermaid-design](skills/mermaid-design/) to a skill directory your agent already discovers, or give the agent the path to its [SKILL.md](skills/mermaid-design/SKILL.md). For authoring and review, an agent and a text editor are enough.
+For a new view, describe what the reader needs to learn and give the agent the relevant facts (or start from any sample prompt in [gallery/](gallery/)). For a narrow edit, specify the section or block number and the one change to make. For example, “In the order reply diagram below, change the invalid order response from 422 to 400. Preserve the queue acceptance path.” The visible reply and its accessible description both need the update.
 
-For a new view, describe what the reader needs to learn and give the agent the relevant facts. For a narrow edit, specify the section or block number and the one change to make. For example, “In the order reply diagram below, change the invalid order response from 422 to 400. Preserve the queue acceptance path.” The visible reply and its accessible description both need the update.
+For authoring and review, an agent and a text editor are enough.
 
 ## Order reply example
 
@@ -33,7 +89,7 @@ sequenceDiagram
 
 ## Run static checks
 
-Set `SKILL` to the absolute path of the skill directory. Use Node 22.13.0 or newer. Development verification currently uses Node 24.14.1.
+Set `SKILL` to the absolute path of the installed `skills/mermaid-design` directory. Use Node 22.13.0 or newer. Development verification currently uses Node 24.14.1.
 
 ~~~sh
 npm --prefix "$SKILL" ci --omit=dev --ignore-scripts
@@ -51,6 +107,18 @@ Checks run without a browser or network after installation. `--block` selects a 
 - If a Markdown host displays code, retain the native fence. Add a brief prose explanation where needed.
 - `doctor` reports static readiness and exits 3 because the bundled browser smoke test is pending. The static checker and browser fixture suite run independently.
 
+## Standalone SVG exports
+
+Five zero-dependency scripts render editable `.mmd` templates directly to standalone editorial SVGs without Chrome:
+
+~~~sh
+node "$SKILL/scripts/render-architecture-delta.mjs" "$SKILL/assets/screenshot-templates/architecture-delta.mmd" > architecture-delta.svg
+node "$SKILL/scripts/render-data-flow.mjs" "$SKILL/assets/screenshot-templates/data-flow.mmd" > data-flow.svg
+node "$SKILL/scripts/render-high-level.mjs" "$SKILL/assets/screenshot-templates/high-level.mmd" > high-level.svg
+node "$SKILL/scripts/render-medallion.mjs" "$SKILL/assets/screenshot-templates/medallion.mmd" > medallion.svg
+node "$SKILL/scripts/render-pyramid.mjs" "$SKILL/assets/screenshot-templates/pyramid.mmd" > pyramid.svg
+~~~
+
 ## Preview a separate asset
 
 With the development dependencies and local Chrome installed, copy the selected diagram's complete source into a temporary `.mmd` file. The pinned upstream CLI can generate a new preview directly. Inspect it before using it as a separate asset.
@@ -58,7 +126,7 @@ With the development dependencies and local Chrome installed, copy the selected 
 ~~~sh
 PUPPETEER_SKIP_DOWNLOAD=1 npm --prefix "$SKILL" ci
 export PUPPETEER_EXECUTABLE_PATH="/absolute/path/to/chrome"
-"$SKILL/node_modules/.bin/mmdc" -i "$TMP_SOURCE" -o "$NEW_PREVIEW"
+"$SKILL/node_modules/.bin/mmdc" -i "$TMP_SOURCE" -c "$SKILL/assets/screenshot-theme.json" -o "$NEW_PREVIEW"
 ~~~
 
 Use a fresh `.svg` or `.png` path for `NEW_PREVIEW`. Keep the Markdown source in its complete Mermaid fence. The skill's planned export command will check assets and manage replacement.
@@ -67,8 +135,8 @@ Use a fresh `.svg` or `.png` path for `NEW_PREVIEW`. Keep the Markdown source in
 
 Run these from `skills/mermaid-design/` after installing the locked development dependencies.
 
-- `npm test` runs extraction, source, CLI and catalog tests.
+- `npm test` runs extraction, source, CLI, manifest, SVG export and catalog tests.
 - `npm run test:package` copies the skill into a clean directory and verifies an offline, production-only install using the npm cache populated at setup.
-- `npm run test:render` uses local Chrome to render the core blueprints and the upstream screenshot templates. Set `PUPPETEER_EXECUTABLE_PATH` to a compatible browser.
+- `npm run test:render` uses local Chrome to render the core blueprints and the 54 themed templates. Set `PUPPETEER_EXECUTABLE_PATH` to a compatible browser.
 
 See the [support matrix](docs/support.md), [evaluation briefs](evals/briefs.md) and [implementation status](docs/progress.md).

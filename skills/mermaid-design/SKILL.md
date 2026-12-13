@@ -1,6 +1,9 @@
 ---
 name: mermaid-design
-description: Create, edit, review, or prepare exports of Mermaid diagrams. Use when Mermaid is requested or the target already contains Mermaid, including Markdown fences and .mmd files.
+description: Create, edit, review, or export editorial Mermaid diagrams (architecture, architecture delta, sequence, flowchart, data flow, ER, DB schema, UML class, state, Gantt, Kanban, Sankey, Wardley, medallion, pyramid, radar, quadrant, timeline, swimlane, and more). Use when Mermaid is requested, when creating diagrams for Markdown docs, or when the target already contains Mermaid fences or .mmd files.
+license: MIT
+metadata:
+  version: "0.1.0"
 ---
 
 # Mermaid Design

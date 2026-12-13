@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "mermaid-design",
+  "owner": {
+    "name": "George Pulinattu"
+  },
+  "metadata": {
+    "description": "Editorial Mermaid diagram design skill, 6 core blueprints, 54 themed templates, and static checker."
+  },
+  "plugins": [
+    {
+      "name": "mermaid-design",
+      "source": "./",
+      "description": "Create, edit, review, and export editorial Mermaid diagrams from 6 core blueprints and 54 themed templates, with static Markdown checks and standalone SVG generators.",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}

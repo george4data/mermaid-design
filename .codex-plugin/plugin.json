@@ -1,0 +1,31 @@
+{
+  "name": "mermaid-design",
+  "version": "0.1.0",
+  "description": "Create, edit, review, and export editorial Mermaid diagrams from 6 core blueprints and 54 themed templates, with static Markdown checks and standalone SVG generators.",
+  "author": {
+    "name": "George Pulinattu",
+    "url": "https://github.com/george4data"
+  },
+  "homepage": "https://github.com/george4data/mermaid-design",
+  "repository": "https://github.com/george4data/mermaid-design",
+  "license": "MIT",
+  "keywords": [
+    "mermaid",
+    "diagrams",
+    "architecture",
+    "flowchart",
+    "sequence",
+    "documentation"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Mermaid Design",
+    "shortDescription": "Editorial Mermaid diagrams, blueprints, 54 themed templates, and static checker.",
+    "category": "Documentation",
+    "defaultPrompt": [
+      "Create an architecture diagram for our API gateway, auth service, and Postgres database in README.md",
+      "Draw a before-and-after architecture delta comparing synchronous dispatch to a durable order queue",
+      "Check the Mermaid diagrams in README.md and tighten any overcrowded flowcharts"
+    ]
+  }
+}

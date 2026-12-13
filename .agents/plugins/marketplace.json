@@ -1,0 +1,20 @@
+{
+  "name": "mermaid-design",
+  "interface": {
+    "displayName": "Mermaid Design"
+  },
+  "plugins": [
+    {
+      "name": "mermaid-design",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Documentation"
+    }
+  ]
+}

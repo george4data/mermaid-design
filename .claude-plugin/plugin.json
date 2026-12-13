@@ -1,0 +1,21 @@
+{
+  "name": "mermaid-design",
+  "version": "0.1.0",
+  "description": "Create, edit, review, and export editorial Mermaid diagrams from 6 core blueprints and 54 themed templates, with static Markdown checks and standalone SVG generators.",
+  "author": {
+    "name": "George Pulinattu",
+    "url": "https://github.com/george4data"
+  },
+  "homepage": "https://github.com/george4data/mermaid-design",
+  "repository": "https://github.com/george4data/mermaid-design",
+  "license": "MIT",
+  "keywords": [
+    "mermaid",
+    "diagrams",
+    "architecture",
+    "flowchart",
+    "sequence",
+    "documentation"
+  ],
+  "skills": "./skills/"
+}
