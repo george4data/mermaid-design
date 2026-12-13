@@ -119,6 +119,13 @@ node "$SKILL/scripts/render-data-flow.mjs" "$SKILL/assets/screenshot-templates/d
 
 ## High-level architecture export
 
+The gallery displays a snapshot from the pinned Mermaid renderer so Markdown previews show the same grid. From the repository root, regenerate it with the installed Mermaid CLI.
+
+~~~sh
+"$SKILL/node_modules/.bin/mmdc" -i "$SKILL/assets/screenshot-templates/high-level.mmd" \
+  -o gallery/previews/high-level-layout.svg -I high-level-layout -b '#f5f5f5' --no-font-embed
+~~~
+
 Edit labels in `high-level.mmd` and keep the stage IDs, component IDs, and connection pairs. The [export script](../scripts/render-high-level.mjs) uses precise card positions and connector bends for the end-to-end stack example. It draws the chevron ribbon, the Airflow and Identity Manager bands, and the route legend on a dotted canvas.
 
 ~~~sh
