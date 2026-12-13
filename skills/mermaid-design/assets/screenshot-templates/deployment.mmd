@@ -1,3 +1,20 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: "#f5f5f5"
+    mainBkg: "#ffffff"
+    primaryColor: "#ffffff"
+    primaryTextColor: "#2d3142"
+    primaryBorderColor: "#4f5d75"
+    secondaryColor: "#e9ebf1"
+    tertiaryColor: "#f0f0f1"
+    lineColor: "#4f5d75"
+    textColor: "#2d3142"
+    edgeLabelBackground: "#f5f5f5"
+    clusterBkg: "#f0f0f1"
+    clusterBorder: "#bfc0c0"
+---
 flowchart LR
     accTitle: Checkout service, production
     accDescr: Deployment diagram placing the checkout service across an edge CDN zone, a production Kubernetes zone running ingress and API pods, and a data zone with a primary Postgres instance replicating to a standby.

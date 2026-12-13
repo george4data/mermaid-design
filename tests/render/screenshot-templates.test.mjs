@@ -9,6 +9,7 @@ const skill = new URL('../../skills/mermaid-design/', import.meta.url);
 const templates = new URL('assets/screenshot-templates/', skill);
 const require = createRequire(new URL('package.json', skill));
 const connectorCounts = new Map([
+  ['architecture-delta', 8],
   ['data-flow', 4],
   ['event-modeling', 6],
   ['medallion', 4],
@@ -64,13 +65,39 @@ test('renders all upstream screenshot templates with the local theme', { timeout
         assert.equal(result.title, title);
         assert.equal(result.desc, description);
       } else {
-        assert.match(source, /^---\ntitle: ".+"\n---\n/);
+        assert.match(source, /^---\ntitle: ".+"\n(?:[\s\S]*?\n)?---\n/);
         assert.match(source, /^ +%% \S/m);
       }
 
       const connectorCount = connectorCounts.get(name);
       const previewDirectory = process.env.MERMAID_UPSTREAM_PREVIEWS;
-      if (connectorCount || previewDirectory || name === 'journey' || name === 'venn') await inspection.setContent(svg);
+      if (connectorCount || previewDirectory || ['high-level', 'journey', 'venn'].includes(name)) {
+        await inspection.setContent(svg);
+      }
+
+      if (name === 'high-level') {
+        const routes = await inspection.evaluate(() =>
+          [...document.querySelectorAll('path.flowchart-link[marker-end]')].map(path => {
+            const length = path.getTotalLength();
+            const start = path.getPointAtLength(0);
+            const end = path.getPointAtLength(length);
+            return {
+              id: path.dataset.id,
+              startX: start.x, startY: start.y, endX: end.x, endY: end.y,
+              detour: length - Math.abs(end.x - start.x) - Math.abs(end.y - start.y),
+              rounded: path.getAttribute('d').includes('Q'),
+            };
+          }));
+        assert.equal(routes.length, 14);
+        const inlets = routes.filter(route => /^inlet[1-4]$/.test(route.id));
+        assert.equal(inlets.length, 4);
+        assert.ok(inlets.every(inlet => inlet.rounded && inlet.detour < 30), JSON.stringify(inlets));
+        assert.ok(inlets.slice(1).every((inlet, i) => inlets[i].endY < inlet.endY));
+        const [down, up] = ['L_trino_minio_0', 'L_minio_trino_0'].map(id => routes.find(route => route.id === id));
+        assert.ok(down.startY < down.endY && up.startY > up.endY);
+        assert.ok(Math.abs(down.startX - down.endX) < 1 && Math.abs(up.startX - up.endX) < 1);
+        assert.ok(Math.abs(down.startX - up.startX) > 4, 'Storage arrows share a track');
+      }
 
       if (name === 'journey') {
         const { markerCount, segmentCount, connections, ruleCount, outlinedLabels } = await inspection.evaluate(() => {
@@ -146,7 +173,7 @@ test('renders all upstream screenshot templates with the local theme', { timeout
         const { lengths, overlaps } = await inspection.evaluate(() => {
           const root = document.querySelector('svg');
           const paths = [...root.querySelectorAll('path.flowchart-link[marker-end]')];
-          const boxes = [...root.querySelectorAll('g.node > rect')].map(node => node.getBoundingClientRect());
+          const boxes = [...root.querySelectorAll('g.node:not(.outer) > rect')].map(node => node.getBoundingClientRect());
           const labels = [...root.querySelectorAll('g.edgeLabel')].filter(label => label.textContent.trim());
           const overlaps = labels.filter(label => {
             const rect = label.getBoundingClientRect();
@@ -158,6 +185,22 @@ test('renders all upstream screenshot templates with the local theme', { timeout
         assert.equal(lengths.length, connectorCount);
         assert.ok(lengths.every(length => length >= 24), `Cramped connectors: ${lengths.join(', ')}`);
         assert.deepEqual(overlaps, []);
+      }
+
+      if (name === 'architecture-delta') {
+        const { outerFrames, verticalDividers } = await inspection.evaluate(() => {
+          const outerFrames = document.querySelectorAll('svg g.node.outer > rect').length;
+          const dividers = [...document.querySelectorAll('svg path.flowchart-link:not([marker-end])')];
+          const verticalDividers = dividers.filter(path => {
+            const matrix = path.getScreenCTM();
+            const start = path.getPointAtLength(0).matrixTransform(matrix);
+            const end = path.getPointAtLength(path.getTotalLength()).matrixTransform(matrix);
+            return Math.abs(start.x - end.x) < 2 && Math.abs(end.y - start.y) > 200;
+          }).length;
+          return { outerFrames, verticalDividers };
+        });
+        assert.equal(outerFrames, 1);
+        assert.equal(verticalDividers, 2);
       }
 
       if (previewDirectory) {

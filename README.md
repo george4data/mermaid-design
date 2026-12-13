@@ -4,7 +4,7 @@ Mermaid Design gives agents six reusable patterns for editable diagrams. A compa
 
 This is the authoring milestone. It includes the skill, templates, worked examples and a read-only checker for Markdown structure and common flowchart and sequence conventions.
 
-[Browse the six core blueprints](gallery/README.md#core-blueprints) or [explore the 54 upstream screenshot templates](gallery/README.md#screenshot-templates).
+[Browse the six core blueprints](gallery/blueprints/) or [explore the 54 upstream screenshot templates](gallery/).
 
 ## Use the skill
 

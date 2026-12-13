@@ -100,3 +100,27 @@ Edit the labels in `medallion.mmd`. Keep the five tiers and their node IDs in or
 ~~~sh
 node "$SKILL/scripts/render-medallion.mjs" "$SKILL/assets/screenshot-templates/medallion.mmd" > medallion.svg
 ~~~
+
+## Architecture delta export
+
+Edit the labels, component cards and numbered change items (`c1`, `c2`, …) in `architecture-delta.mmd`, keeping the `%% architecture-delta` marker and the three section headings (`h_before`, `h_changes`, `h_after`). The [export script](../scripts/render-architecture-delta.mjs) reads the template and draws one outer frame with three equal-height sections separated by vertical divider lines and a status legend.
+
+~~~sh
+node "$SKILL/scripts/render-architecture-delta.mjs" "$SKILL/assets/screenshot-templates/architecture-delta.mmd" > architecture-delta.svg
+~~~
+
+## Data flow export
+
+Edit the stage pills (`r1c2`…), role lanes (`r2c1`…), card blocks (`block:r2c2`…), and connectors in `data-flow.mmd`. Keep the `%% data-flow-grid` marker. Each card uses an invisible three-column grid. Place `_role` and `_title` in the top row, two lines of `_body` across the middle, and `_in` and `_out` on either side of the bottom row. The shared `body` width aligns the cards. The [export script](../scripts/render-data-flow.mjs) adds the dotted lane grid, rounded elbows, and legend.
+
+~~~sh
+node "$SKILL/scripts/render-data-flow.mjs" "$SKILL/assets/screenshot-templates/data-flow.mmd" > data-flow.svg
+~~~
+
+## High-level architecture export
+
+Edit labels in `high-level.mmd` and keep the stage IDs, component IDs, and connection pairs. The [export script](../scripts/render-high-level.mjs) uses precise card positions and connector bends for the end-to-end stack example. It draws the chevron ribbon, the Airflow and Identity Manager bands, and the route legend on a dotted canvas.
+
+~~~sh
+node "$SKILL/scripts/render-high-level.mjs" "$SKILL/assets/screenshot-templates/high-level.mmd" > high-level.svg
+~~~

@@ -1,3 +1,18 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: "#f5f5f5"
+    mainBkg: "#ffffff"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#2d3142"
+    nodeBorder: "#2d3142"
+    primaryTextColor: "#2d3142"
+    classText: "#2d3142"
+    lineColor: "#4f5d75"
+    textColor: "#2d3142"
+    edgeLabelBackground: "#f5f5f5"
+---
 classDiagram
     accTitle: Payments domain · UML class diagram
     accDescr: Class diagram showing Card and BankTransfer realizing a PaymentMethod interface, PaymentService depending on PaymentMethod, and Order composed of OrderLine while associated with Customer.
@@ -38,3 +53,4 @@ classDiagram
     PaymentService ..> PaymentMethod : USES
     Order "1" *-- "1..*" OrderLine
     Order "0..*" -- "1" Customer
+    style PaymentMethod fill:#faeae3,stroke:#bf4520,color:#2d3142

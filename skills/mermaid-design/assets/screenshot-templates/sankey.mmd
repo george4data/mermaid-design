@@ -1,5 +1,23 @@
 ---
 title: "CI compute budget · a month of pipeline minutes"
+config:
+  theme: base
+  sankey:
+    linkColor: target
+    nodeColors:
+      "CI minutes": "#2d3142"
+      "Unit tests": "#4f5d75"
+      "E2E": "#4f5d75"
+      "Build": "#4f5d75"
+      "Lint": "#4f5d75"
+      "Passed": "#4f5d75"
+      "Failed": "#4f5d75"
+      "Flaked": "#bf4520"
+  themeVariables:
+    background: "#f5f5f5"
+    mainBkg: "#f5f5f5"
+    primaryTextColor: "#2d3142"
+    textColor: "#2d3142"
 ---
 sankey
     %% Sankey diagram showing 12,000 monthly CI minutes splitting into unit test, E2E, build, and lint stages, then merging into passed, failed, and flaked outcomes, with the flaky-rerun path highlighted as the one accent flow.

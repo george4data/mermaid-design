@@ -1,5 +1,20 @@
 ---
 title: "The week payments went dark"
+config:
+  theme: base
+  themeVariables:
+    background: "#f5f5f5"
+    mainBkg: "#ffffff"
+    primaryColor: "#ffffff"
+    primaryTextColor: "#2d3142"
+    primaryBorderColor: "#4f5d75"
+    secondaryColor: "#e9ebf1"
+    tertiaryColor: "#f0f0f1"
+    lineColor: "#4f5d75"
+    textColor: "#2d3142"
+    edgeLabelBackground: "#f5f5f5"
+    clusterBkg: "#f0f0f1"
+    clusterBorder: "#bfc0c0"
 ---
 block
     %% Heatmap of CI failure rate by service and sprint; payments service spiked to 47% in sprint 4 due to a deploy regression, recovered to 4% by sprint 6; billing carries the highest baseline failure rate at 9% in sprint 3.
@@ -13,21 +28,21 @@ block
 
     classDef head fill:#e9ebef,stroke:#bfc0c0,color:#2d3142,font-weight:bold
     class r1c1,r1c2,r1c3,r1c4,r1c5,r1c6,r1c7,r2c1,r3c1,r4c1,r5c1,r6c1 head
-    classDef heat4 fill:#d6d6e7,stroke:#bfc0c0,color:#2d3142
+    classDef heat4 fill:#bbbdc3,stroke:#bfc0c0,color:#2d3142
     class r2c2,r3c3,r3c7,r4c4,r5c6 heat4
-    classDef heat5 fill:#cdcde1,stroke:#bfc0c0,color:#2d3142
+    classDef heat5 fill:#adafb7,stroke:#bfc0c0,color:#2d3142
     class r2c3,r3c4,r5c2 heat5
-    classDef heat6 fill:#c4c4db,stroke:#bfc0c0,color:#2d3142
+    classDef heat6 fill:#9fa1ab,stroke:#bfc0c0,color:#2d3142
     class r2c4,r3c6,r5c5 heat6
-    classDef heat3 fill:#dfdfed,stroke:#bfc0c0,color:#2d3142
+    classDef heat3 fill:#c9cacf,stroke:#bfc0c0,color:#2d3142
     class r2c5,r3c2,r4c3,r5c7 heat3
-    classDef heat2 fill:#e8e8f3,stroke:#bfc0c0,color:#2d3142
+    classDef heat2 fill:#d9dadc,stroke:#bfc0c0,color:#2d3142
     class r2c6,r2c7,r4c2,r4c5,r6c3,r6c4,r6c5 heat2
-    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
+    classDef focal fill:#c75f3f,stroke:#bf4520,color:#111111,stroke-width:2px
     class r3c5 focal
-    classDef heat1 fill:#f1f1f9,stroke:#bfc0c0,color:#2d3142
+    classDef heat1 fill:#e7e7e9,stroke:#bfc0c0,color:#2d3142
     class r4c6,r4c7,r6c2,r6c6,r6c7 heat1
-    classDef heat7 fill:#bbbbd5,stroke:#bfc0c0,color:#2d3142
+    classDef heat7 fill:#8f929f,stroke:#bfc0c0,color:#ffffff
     class r5c3 heat7
-    classDef heat9 fill:#a9a9c9,stroke:#bfc0c0,color:#2d3142
+    classDef heat9 fill:#737686,stroke:#bfc0c0,color:#ffffff
     class r5c4 heat9

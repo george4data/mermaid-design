@@ -1,5 +1,20 @@
 ---
 title: "Illustrative event modeling"
+config:
+  theme: base
+  themeVariables:
+    background: "#f5f5f5"
+    mainBkg: "#ffffff"
+    primaryColor: "#ffffff"
+    primaryTextColor: "#2d3142"
+    primaryBorderColor: "#4f5d75"
+    secondaryColor: "#e9ebf1"
+    tertiaryColor: "#f0f0f1"
+    lineColor: "#4f5d75"
+    textColor: "#2d3142"
+    edgeLabelBackground: "#f5f5f5"
+    clusterBkg: "#f0f0f1"
+    clusterBorder: "#bfc0c0"
 ---
 block
     %% Three time-ordered stages. Each has a command, a resulting past-tense event, and a read model projected from that event.
@@ -22,9 +37,9 @@ block
     class r1c2,r1c4,r2c1,r3c1,r4c1 head
     classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
     class r1c3,r3c3 focal
-    classDef blue fill:#e1eaf4,stroke:#5e7a9b,color:#2d3142
+    classDef blue fill:#f5f5f5,stroke:#2e5aa8,color:#2d3142,stroke-width:2px
     class r2c2,r2c3,r2c4 blue
-    classDef plain fill:#ffffff,stroke:#4f5d75,color:#2d3142
+    classDef plain fill:#f5f5f5,stroke:#4f5d75,color:#2d3142,stroke-width:2px
     class r3c2,r3c4 plain
-    classDef green fill:#e6ece2,stroke:#7c8f6f,color:#2d3142
+    classDef green fill:#f5f5f5,stroke:#bfc0c0,color:#2d3142,stroke-width:2px
     class r4c2,r4c3,r4c4 green

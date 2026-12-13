@@ -1,5 +1,20 @@
 ---
 title: "Cloud budget bridge · FY25 → FY26"
+config:
+  theme: base
+  themeVariables:
+    background: "#f5f5f5"
+    mainBkg: "#ffffff"
+    primaryColor: "#ffffff"
+    primaryTextColor: "#2d3142"
+    primaryBorderColor: "#4f5d75"
+    secondaryColor: "#e9ebf1"
+    tertiaryColor: "#f0f0f1"
+    lineColor: "#4f5d75"
+    textColor: "#2d3142"
+    edgeLabelBackground: "#f5f5f5"
+    clusterBkg: "#f0f0f1"
+    clusterBorder: "#bfc0c0"
 ---
 block
     %% Waterfall chart bridging the FY25 cloud budget of 240 thousand dollars a month to the FY26 plan of 236, through headcount growth, reserved-instance savings, new ML workloads, and storage tiering — the largest saving.
@@ -24,12 +39,12 @@ block
 
     classDef head fill:#e9ebef,stroke:#bfc0c0,color:#2d3142,font-weight:bold
     class r1c1,r6c1,r11c1,r16c1,r17c1,r17c2,r17c3,r17c4,r17c5,r17c6,r17c7 head
-    classDef add fill:#e7f0e6,stroke:#546e4b,color:#27362a
+    classDef add fill:#dce0e7,stroke:#4f5d75,color:#2d3142
     class r2c3,r3c3,r3c5,r4c3 add
-    classDef remove fill:#fae9e6,stroke:#a94333,color:#5e2218,stroke-dasharray:4 3
+    classDef remove fill:#f5f5f5,stroke:#4f5d75,color:#2d3142
     class r2c4,r3c4 remove
     classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
     class r3c6,r4c6 focal
-    classDef store fill:#e9ebf1,stroke:#4f5d75,color:#2d3142
+    classDef store fill:#e5e6e8,stroke:#2d3142,color:#2d3142
     class r5c2,r5c7,r6c2,r6c7,r7c2,r7c7,r8c2,r8c7,r9c2,r9c7,r10c2,r10c7,r11c2,r11c7,r12c2,r12c7,r13c2,r13c7,r14c2,r14c7 store
     class r15c2,r15c7,r16c2,r16c7 store
