@@ -6,6 +6,8 @@ These are editable templates tested with Mermaid 12.4.1. Preview grammars depend
 
 Keep the spacer rows and columns in block diagrams with connectors. They give arrowheads and handoff labels room between boxes.
 
+In Mermaid 12.4.1, `wardley-beta` output has no stylesheet, so its labels use the host page font. When exporting it as a separate SVG, add `font-family="Arial, sans-serif"` to the root `<svg>` element.
+
 ## Systems and architecture
 
 | Screenshot | Mermaid template |

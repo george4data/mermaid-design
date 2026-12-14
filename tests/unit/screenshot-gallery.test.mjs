@@ -18,18 +18,10 @@ test('the gallery and isolated skill catalog cover the same screenshot templates
     const file = slug + '.mmd';
     const markdown = await readFile(new URL(entry, gallery), 'utf8');
     const { blocks, diagnostics } = readMarkdown(markdown);
-    if (slug === 'high-level') {
-      assert.equal(blocks.length, 0, entry);
-      assert.deepEqual(diagnostics.map(issue => issue.code), ['MD004'], entry);
-      assert.ok(markdown.includes(`](../skills/mermaid-design/assets/screenshot-templates/${file})`), entry);
-      assert.match(markdown, /^!\[[^\]]+\]\(previews\/high-level-layout\.svg\)$/m, entry);
-      assert.match(await readFile(new URL('previews/high-level-layout.svg', gallery), 'utf8'), /^<svg\b/, entry);
-    } else {
-      assert.deepEqual(diagnostics, [], entry);
-      assert.equal(blocks.length, 1, entry);
-      assert.deepEqual(blocks[0].diagnostics, [], entry);
-      assert.equal(blocks[0].source + '\n', await readFile(new URL(file, templates), 'utf8'), entry);
-    }
+    assert.deepEqual(diagnostics, [], entry);
+    assert.equal(blocks.length, 1, entry);
+    assert.deepEqual(blocks[0].diagnostics, [], entry);
+    assert.equal(blocks[0].source + '\n', await readFile(new URL(file, templates), 'utf8'), entry);
     assert.match(markdown, /^## Sample prompt\n\n```text\n[\s\S]+?\n```$/m, entry);
     found.push(file);
   }

@@ -34,7 +34,7 @@ flowchart TB
     ui["`**ui-kit**
     packages/ui-kit · 2 IN`"]
     shared["`**shared-types**
-    packages/shared-types · 4 IN`"]:::focal
+    packages/shared-types · 4 IN`"]
     db["`**db**
     services/db · 1 IN`"]
     tokens["`**tokens**
@@ -44,18 +44,22 @@ flowchart TB
     zod["`**zod**
     v3.23 · npm · 1 IN`"]:::external
     web --> api
+    admin --> api
     web --> ui
     admin --> ui
-    admin --> api
     api --> shared
-    api ---> db
+    api --> db
     ui --> shared
     ui --> tokens
     db --> shared
     shared --> utils
     shared --> zod
     utils -.->|CYCLE| shared
+    %% Hidden labelled links keep tokens and zod on the same rank as utils.
+    shared ~~~|"tokens"| tokens
+    shared ~~~|"zod"| zod
     linkStyle 11 stroke:#bf4520,stroke-width:2px
+    linkStyle 12,13 color:transparent
 
     classDef default fill:#ffffff,stroke:#4f5d75,color:#2d3142
     classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px

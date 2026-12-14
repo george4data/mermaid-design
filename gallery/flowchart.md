@@ -27,7 +27,7 @@ flowchart TB
     accDescr: Flowchart showing when a new workflow should stay manual, become a project note, or be written as a reusable skill.
     start(["New workflow"])
     manual["Do it manually once"]
-    repeat{"Will you repeat it >3 times?"}
+    repeat{"Will you repeat it #gt;3 times?"}
     reuse{"Reusable across projects?"}
     one_off(["One-off · keep manual"]):::subtle
     note(["Project note · project-scoped"]):::subtle

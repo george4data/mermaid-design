@@ -51,6 +51,8 @@ wardley-beta
 
 Coordinates are normalized from upstream SVG positions. The movement arrow points toward the product band.
 
+Mermaid 12.4.1 clears the `wardley-beta` SVG before drawing, which also removes Mermaid's stylesheet, so labels inherit the host page font. A bare browser or the Mermaid CLI shows a serif face. For a separate SVG, add `font-family="Arial, sans-serif"` to the root `<svg>` element.
+
 ## Sample prompt
 
 ```text

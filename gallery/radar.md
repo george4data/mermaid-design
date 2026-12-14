@@ -8,6 +8,13 @@
 ---
 config:
   theme: base
+  radar:
+    width: 420
+    height: 420
+    marginTop: 40
+    marginBottom: 40
+    marginLeft: 150
+    marginRight: 380
   themeVariables:
     background: "#f5f5f5"
     primaryTextColor: "#2d3142"
