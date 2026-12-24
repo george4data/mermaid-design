@@ -74,7 +74,7 @@ test('renders all upstream screenshot templates with the local theme', { timeout
 
       const connectorCount = connectorCounts.get(name);
       const previewDirectory = process.env.MERMAID_UPSTREAM_PREVIEWS;
-      if (connectorCount || previewDirectory || ['high-level', 'journey', 'venn'].includes(name)) {
+      if (connectorCount || previewDirectory || ['fishbone', 'high-level', 'journey', 'venn'].includes(name)) {
         await inspection.setContent(svg);
       }
 
@@ -100,6 +100,27 @@ test('renders all upstream screenshot templates with the local theme', { timeout
         assert.ok(down.startY < down.endY && up.startY > up.endY);
         assert.ok(Math.abs(down.startX - down.endX) < 1 && Math.abs(up.startX - up.endX) < 1);
         assert.ok(Math.abs(down.startX - up.startX) > 4, 'Storage arrows share a track');
+      }
+
+      if (name === 'fishbone') {
+        const { bones, stubs } = await inspection.evaluate(() => {
+          const lines = [...document.querySelectorAll('svg path.flowchart-link')].map(path => {
+            const matrix = path.getScreenCTM();
+            const [start, end] = [0, path.getTotalLength()].map(length => path.getPointAtLength(length).matrixTransform(matrix));
+            return { x1: start.x, y1: start.y, x2: end.x, y2: end.y, arrow: path.hasAttribute('marker-end') };
+          });
+          const flat = line => Math.abs(line.y1 - line.y2) < 1;
+          const bones = lines.filter(line => !flat(line));
+          const stubs = lines.filter(line => flat(line) && !line.arrow).map(stub => Math.min(...bones.map(bone => {
+            const at = (stub.y2 - bone.y1) / (bone.y2 - bone.y1);
+            return at < 0 || at > 1 ? Infinity : Math.abs(bone.x1 + at * (bone.x2 - bone.x1) - stub.x2);
+          })));
+          return { bones, stubs };
+        });
+        assert.equal(bones.length, 5);
+        assert.ok(bones.every(bone => bone.x2 > bone.x1), 'bones lean toward the effect');
+        assert.equal(stubs.length, 9);
+        assert.ok(stubs.every(gap => gap < 4), `causes touch their bone: ${stubs}`);
       }
 
       if (name === 'journey') {

@@ -28,4 +28,5 @@ T05 adds browser readiness and real parser validation to the helper. T06–T10 c
 - Reworked the 54 screenshot templates against the upstream screenshots. Flow-style templates now share one header, canvas, legend and set of classes, with explicit grid placement and right-angle connectors.
 - Added [canvas and connectors](../skills/mermaid-design/references/canvas.md) so new diagrams can follow the same system.
 - The data flow, medallion and pyramid exports accept the new template structure.
-- Unit, render and package tests passed with Mermaid 12.4.1. The Mermaid version used by GitHub and other Markdown hosts was not checked. A host without `layout: grid` falls back to its default layout.
+- Rebuilt the fishbone as a block diagram with slanted bones, one-line causes and a rectangular effect box.
+- Unit, render and package tests passed with Mermaid 12.4.1. GitHub drew the timeline (block) and swimlane (grid) pages as intended on this date. Other Markdown hosts were not checked. A host without `layout: grid` falls back to its default layout.
