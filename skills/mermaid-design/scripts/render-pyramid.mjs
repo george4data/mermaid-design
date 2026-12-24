@@ -9,10 +9,14 @@ function readTiers(source) {
   if (!/^[ \t]*%% pyramid-tiers[ \t]*\r?$/m.test(source)) {
     throw new Error('Use a Mermaid pyramid template marked with %% pyramid-tiers.');
   }
-  const pattern = /^[ \t]*(?:space(?::\d+)?[ \t]+)?[\w-]+\[\/?"([^"]+)"\\?\]:(\d+)(?:[ \t]+space(?::\d+)?)?[ \t]*\r?$/gm;
-  const tiers = [...source.matchAll(pattern)].map(([, label, span]) => ({
-    lines: label.split(/\r?\n/).map(line => line.trim()).filter(Boolean),
-    span: Number(span),
+  const cells = [...source.matchAll(/(?:^|[ \t])([\w-]+)\[\/?"([^"]+)"\\?\](?::(\d+))?/gm)].map(([, id, label, span]) => ({
+    id,
+    lines: label.split(/\r?\n|<br[ \t]*\/?>/).map(line => line.replace(/<\/?\w+>/g, '').trim()).filter(Boolean),
+    span: Number(span ?? 1),
+  }));
+  // Cells named axis… label the side arrow, and <tier>Note cells sit beside their tier.
+  const tiers = cells.filter(({ id }) => !/^axis|Note$/.test(id)).map(tier => ({
+    ...tier, note: cells.find(({ id }) => id === tier.id + 'Note')?.lines.join(' '),
   }));
   if (tiers.length < 2 || tiers.some((tier, index) =>
     !tier.lines.length || !(tier.span > (tiers[index - 1]?.span ?? 0)))) {
@@ -44,7 +48,8 @@ function renderPyramid(source) {
     return (textWidth + 36) * height / (line.y - line.size);
   });
   const base = Math.ceil(Math.max(520, ...minimumWidths));
-  const width = base + 2 * margin;
+  const noteWidth = Math.max(0, ...tiers.map(tier => (tier.note?.length ?? 0) * 9 + (tier.note ? 14 : 0)));
+  const width = base + 2 * (margin + noteWidth);
   const center = width / 2;
   const drawing = contents.map((lines, index) => {
     const topHalf = base * index / (2 * tiers.length);
@@ -60,6 +65,10 @@ function renderPyramid(source) {
     const labels = lines.map(line =>
       '    <text x="' + center + '" y="' + (line.y + margin) + '" font-size="' + line.size +
       '" font-weight="' + (line.heading ? '600' : '400') + '">' + xml(line.text) + '</text>');
+    if (tiers[index].note) {
+      labels.push('    <text x="' + (center + bottomHalf + 14) + '" y="' + (top + tierHeight / 2 + 5) +
+        '" font-size="13" text-anchor="start" fill="' + (index === 0 ? '#bf4520' : '#4f5d75') + '">' + xml(tiers[index].note) + '</text>');
+    }
     return ['    <polygon points="' + points + '" fill="' + fill + '" stroke="' + stroke + '"/>', ...labels];
   }).flat();
 
@@ -67,7 +76,7 @@ function renderPyramid(source) {
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + (height + 2 * margin) +
       '" role="img" aria-labelledby="pyramid-title pyramid-desc">',
     '  <title id="pyramid-title">' + xml(title) + '</title>',
-    '  <desc id="pyramid-desc">' + xml('From apex to base. ' + tiers.map(tier => tier.lines.join(', ')).join('. ') + '.') + '</desc>',
+    '  <desc id="pyramid-desc">' + xml('From apex to base. ' + tiers.map(tier => [...tier.lines, tier.note].filter(Boolean).join(', ')).join('. ') + '.') + '</desc>',
     '  <g fill="#2d3142" font-family="Arial, sans-serif" text-anchor="middle">',
     ...drawing,
     '  </g>',

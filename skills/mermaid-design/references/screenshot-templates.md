@@ -89,7 +89,7 @@ In Mermaid 12.4.1, `wardley-beta` output has no stylesheet, so its labels use th
 
 ## Pyramid export
 
-Edit the labels in the same pyramid template, keeping the tier rows in apex-to-base order. The [export script](../scripts/render-pyramid.mjs) reads those labels and draws a separate SVG with a pointed apex and continuous sides.
+Edit the labels in the same pyramid template, keeping the tier rows in apex-to-base order. The [export script](../scripts/render-pyramid.mjs) reads those labels and the `…Note` cells beside them, and draws a separate SVG with a pointed apex and continuous sides.
 
 ~~~sh
 node "$SKILL/scripts/render-pyramid.mjs" "$SKILL/assets/screenshot-templates/pyramid.mmd" > pyramid.svg

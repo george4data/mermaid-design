@@ -52,15 +52,15 @@ test('renders all upstream screenshot templates with the local theme', { timeout
       assert.ok(info.labels > 0);
       assert.equal(info.error, false);
       if (name === 'pyramid') {
-        const widths = await inspection.evaluate(svgSource => {
-          const doc = new DOMParser().parseFromString(svgSource, 'image/svg+xml');
-          return ['apex', 'guides', 'essays', 'posts'].map(id => {
-              const xs = (doc.getElementById('pyramid-' + id)?.querySelector('polygon')?.getAttribute('points') ?? '')
-                .trim().split(/\s+/).map(point => Number(point.split(',')[0]));
-              return Math.max(...xs) - Math.min(...xs);
-            });
-        }, svg);
-        assert.ok(widths.every((width, index) => width > (widths[index - 1] ?? 0)), widths.join(', '));
+        await inspection.setContent(svg);
+        const tiers = await inspection.evaluate(() => ['apex', 'guides', 'essays', 'posts'].map(id => {
+          const rect = document.querySelector(`#pyramid-${id} rect.label-container`);
+          const width = Number(rect.getAttribute('width'));
+          const [left, right] = getComputedStyle(rect).clipPath.match(/[\d.]+(?=%)/g).map(Number).filter((_, i) => i === 0 || i === 1);
+          return { bottom: width, top: width * (right - left) / 100 };
+        }));
+        assert.equal(tiers[0].top, 0, 'the apex comes to a point');
+        tiers.slice(1).forEach((tier, index) => assert.ok(Math.abs(tier.top - tiers[index].bottom) < 1, JSON.stringify(tiers)));
       }
       const title = source.match(/^ +accTitle: (.+)$/m)?.[1];
       const description = source.match(/^ +accDescr: (.+)$/m)?.[1];
