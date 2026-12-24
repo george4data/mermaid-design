@@ -9,6 +9,11 @@
 title: "Good design · Desirable × Feasible × Viable"
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .venn-title { paint-order: stroke; stroke: #f5f5f5; stroke-width: 6000px; stroke-linecap: square; stroke-linejoin: round; stroke-dasharray: none; stroke-opacity: 1; }
+    .venn-title { font-size: 15px; font-weight: 600; }
+    .venn-area text { font-size: 15px !important; font-weight: 600; }
   themeVariables:
     background: "#f5f5f5"
     primaryTextColor: "#2d3142"

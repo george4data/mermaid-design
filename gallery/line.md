@@ -8,6 +8,22 @@
 ---
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .main { transform: translate(12px, 10px) scale(0.955); }
+    .background { paint-order: stroke; stroke: #f5f5f5; stroke-width: 400px; }
+    [class^="bar-plot"] text { font-size: 12px; font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .chart-title text { font-size: 15px; font-weight: 600; }
+    .axis-title text, .left-axis .title text, .ticks text { fill: #4f5d75; }
+    .label text { font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
+  xyChart:
+    width: 900
+    height: 480
+    titleFontSize: 15
+    titlePadding: 16
+    showLegend: true
+    xAxis: {labelFontSize: 12, labelPadding: 8, showTick: false}
+    yAxis: {labelFontSize: 11, labelPadding: 8, titleFontSize: 11, showTick: false}
   themeVariables:
     background: "#f5f5f5"
     primaryTextColor: "#2d3142"
@@ -30,12 +46,9 @@ xychart
     title "Weekly signups · Organic leads the growth"
     x-axis [W1, W2, W3, W4, W5, W6, W7, W8]
     y-axis "SIGNUPS / WEEK" 0 --> 240
-    %% Organic
-    line [120, 135, 148, 162, 155, 178, 195, 210]
-    %% Direct
-    line [80, 82, 88, 90, 86, 92, 95, 98]
-    %% Referral
-    line [45, 52, 48, 60, 55, 68, 62, 75]
+    line "Organic" [120, 135, 148, 162, 155, 178, 195, 210]
+    line "Direct" [80, 82, 88, 90, 86, 92, 95, 98]
+    line "Referral" [45, 52, 48, 60, 55, 68, 62, 75]
 ```
 
 The series from top to bottom are Organic, Direct and Referral.

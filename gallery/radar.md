@@ -8,13 +8,21 @@
 ---
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .radarGraticule:first-of-type { paint-order: stroke; stroke: #f5f5f5; stroke-width: 6000px; stroke-linecap: square; stroke-linejoin: round; stroke-dasharray: none; stroke-opacity: 1; }
+    .radarGraticule { fill: none; fill-opacity: 0; }
+    .radarAxisLabel { font-size: 12px; font-weight: 600; }
+    .radarLegendText, .radarLegendBox-0, .radarLegendBox-1, .radarLegendBox-2, .radarLegendBox-3 { transform: translateX(-80px); }
+    .radarAxisLine { stroke-width: 1px; }
+    .radarLegendText { font-size: 11px; font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
   radar:
     width: 420
     height: 420
     marginTop: 40
     marginBottom: 40
-    marginLeft: 150
-    marginRight: 380
+    marginLeft: 220
+    marginRight: 340
   themeVariables:
     background: "#f5f5f5"
     primaryTextColor: "#2d3142"

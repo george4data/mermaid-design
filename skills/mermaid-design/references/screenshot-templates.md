@@ -4,7 +4,7 @@ Use this catalog when asked for a diagram like an upstream screenshot or when th
 
 These are editable templates tested with Mermaid 12.4.1. Preview grammars depend on the host. The intended shapes, relationships and chart values are in the Mermaid source. A local renderer can also apply the included [screenshot theme](../assets/screenshot-theme.json).
 
-Keep the spacer rows and columns in block diagrams with connectors. They give arrowheads and handoff labels room between boxes.
+Most templates share one header, canvas, legend and set of classes. Read [canvas and connectors](canvas.md) before moving cards or adding arrows. Keep the spacer rows and columns in block diagrams with connectors.
 
 In Mermaid 12.4.1, `wardley-beta` output has no stylesheet, so its labels use the host page font. When exporting it as a separate SVG, add `font-family="Arial, sans-serif"` to the root `<svg>` element.
 
@@ -113,7 +113,7 @@ node "$SKILL/scripts/render-architecture-delta.mjs" "$SKILL/assets/screenshot-te
 
 ## Data flow export
 
-Edit the stage pills (`r1c2`…), role lanes (`r2c1`…), card blocks (`block:r2c2`…), and connectors in `data-flow.mmd`. Keep the `%% data-flow-grid` marker. Each card uses an invisible three-column grid. Place `_role` and `_title` in the top row, two lines of `_body` across the middle, and `_in` and `_out` on either side of the bottom row. The shared `body` width aligns the cards. The [export script](../scripts/render-data-flow.mjs) adds the dotted lane grid, rounded elbows, and legend.
+Edit the stage headings (`r1c2`…), role lanes (`r2c1`…), cards (`r2c2`…), and connectors in `data-flow.mmd`. Keep the `%% data-flow-grid` marker. Give each card five lines: role, title, data, tool, and `input → output` types. The [export script](../scripts/render-data-flow.mjs) adds the dotted lane grid, rounded elbows, and legend.
 
 ~~~sh
 node "$SKILL/scripts/render-data-flow.mjs" "$SKILL/assets/screenshot-templates/data-flow.mmd" > data-flow.svg

@@ -9,7 +9,7 @@ function readTiers(source) {
   if (!/^[ \t]*%% pyramid-tiers[ \t]*\r?$/m.test(source)) {
     throw new Error('Use a Mermaid pyramid template marked with %% pyramid-tiers.');
   }
-  const pattern = /^[ \t]*(?:space(?::\d+)?[ \t]+)?[\w-]+\["([^"]+)"\]:(\d+)(?:[ \t]+space(?::\d+)?)?[ \t]*\r?$/gm;
+  const pattern = /^[ \t]*(?:space(?::\d+)?[ \t]+)?[\w-]+\[\/?"([^"]+)"\\?\]:(\d+)(?:[ \t]+space(?::\d+)?)?[ \t]*\r?$/gm;
   const tiers = [...source.matchAll(pattern)].map(([, label, span]) => ({
     lines: label.split(/\r?\n/).map(line => line.trim()).filter(Boolean),
     span: Number(span),

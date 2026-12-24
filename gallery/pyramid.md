@@ -9,6 +9,9 @@
 title: "Content pyramid · what compounds"
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .nodeLabel, .label text, .label { font-family: Geist, Inter, "Helvetica Neue", Arial, sans-serif; }
   themeVariables:
     background: "#f5f5f5"
     mainBkg: "#ffffff"
@@ -24,26 +27,30 @@ config:
     clusterBorder: "#bfc0c0"
 ---
 block
-    %% pyramid-tiers
     %% Content pyramid showing short posts, essays, long-form guides, and a flagship book ordered by shipping cadence and leverage.
-    columns 8
-    space:3 apex["Flagship book
-    Every 3–5 years"]:2 space:3
-    space:2 guides["Long-form guides
-    Quarterly · 4,000+ words · ~4/yr"]:4 space:2
-    space essays["Essays
-    Weekly · 800–1,500 words · ~48/yr"]:6 space
-    posts["Short posts
-    Daily · ~200 words · ~240/yr"]:8
+    columns 1
+    block:canvas
+        columns 10
+        heading(["Content pyramid · what compounds"]):10
+        %% pyramid-tiers
+        space:3 apex[/"Flagship book
+        Every 3–5 years"\]:4 space:3
+        space:2 guides[/"Long-form guides
+        Quarterly · 4,000+ words · ~4/yr"\]:6 space:2
+        space essays[/"Essays
+        Weekly · 800–1,500 words · ~48/yr"\]:8 space
+        posts[/"Short posts
+        Daily · ~200 words · ~240/yr"\]:10
+        legend(["orange = rarest, highest leverage · narrower = rarer"]):10
+    end
 
-    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142
     class apex focal
-    classDef guidesTier fill:#e9ebef,stroke:#7a8399,color:#2d3142
-    class guides guidesTier
-    classDef subtle fill:#f0f0f1,stroke:#9c9fab,color:#2d3142
-    class essays subtle
-    classDef zone fill:#f5f5f5,stroke:#bfc0c0,color:#2d3142
-    class posts zone
+    classDef tier fill:#ececec,stroke:#bfc0c0,color:#2d3142
+    class guides,essays,posts tier
+    style canvas fill:#f5f5f5,stroke:#dcdde2
+    classDef caption fill:none,stroke:none,color:#4f5d75,font-family:monospace,font-size:12px
+    class heading,legend caption
 ```
 
 The Mermaid preview uses four progressively wider tiers. The [standalone SVG export](../skills/mermaid-design/references/screenshot-templates.md#pyramid-export) draws a pointed apex and continuous sides.

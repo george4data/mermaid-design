@@ -1,7 +1,10 @@
 ---
-title: "Reporting, first release · User story map"
 config:
   theme: base
+  look: classic
+  layout: grid
+  htmlLabels: false
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
   themeVariables:
     background: "#f5f5f5"
     mainBkg: "#ffffff"
@@ -15,23 +18,118 @@ config:
     edgeLabelBackground: "#f5f5f5"
     clusterBkg: "#f0f0f1"
     clusterBorder: "#bfc0c0"
+  themeCSS: |
+    .node tspan, .edgeLabel tspan, .cluster-label tspan { font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+    .node tspan[font-weight="bold"] { font-family: Geist, Inter, "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 600; }
+    .node tspan.text-outer-tspan { font-size: 14px; }
+    .edgeLabel .label { transform: translate(0, -7px); }
+    .edgeLabel text { text-anchor: middle; paint-order: stroke; stroke: #f5f5f5; stroke-width: 6px; stroke-linejoin: round; }
+    .edgeLabel tspan { font-size: 10px; }
+    .cluster-label tspan { font-size: 10px; letter-spacing: 0.14em; fill: #5a6580; }
+    .legend tspan[font-weight="bold"] { fill: #2e5aa8 !important; font: 11px "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .legend tspan[font-style="italic"] { fill: #bf4520 !important; font-style: normal; }
+    .cluster-label text { transform: translate(0, 8px); }
+    .node rect, .cluster rect { rx: 6px; ry: 6px; }
+    .edge-pattern-dotted { stroke-dasharray: 5 4; }
+  flowchart:
+    diagramPadding: 0
+    padding: 11
+    minNodeWidth: 170
+    wrappingWidth: 1200
+  grid:
+    curve: rounded
+    edgeCornerRadius: 8
+    lineHops: false
+    columnGap: 28
+    rowGap: 14
+    containerPadding: 0
+    titleGap: 8
+    placements:
+      body: {row: 0, column: 0}
+      legend: {row: 1, column: 0}
+      find: {row: 0, column: 1}
+      report: {row: 0, column: 2}
+      share: {row: 0, column: 3}
+      trust: {row: 0, column: 4}
+      search: {row: 1, column: 1}
+      columns: {row: 1, column: 2}
+      link: {row: 1, column: 3}
+      fresh: {row: 1, column: 4}
+      preview: {row: 2, column: 1}
+      chart: {row: 2, column: 2}
+      mvp: {row: 3, column: 0}
+      m1: {row: 3, column: 1}
+      m2: {row: 3, column: 2}
+      m3: {row: 3, column: 3}
+      m4: {row: 3, column: 4}
+      cutStart: {row: 4, column: 0}
+      cutEnd: {row: 4, column: 5}
+      release2: {row: 5, column: 0}
+      r1: {row: 5, column: 1}
+      r3: {row: 5, column: 3}
+      r4: {row: 5, column: 4}
+      later: {row: 6, column: 0}
+      l1: {row: 6, column: 1}
+      l4: {row: 6, column: 4}
 ---
-block
-    %% User story map for a reporting tool's first release: four narrative activities from finding data to trusting it, walking-skeleton steps beneath each, and three release slices sliced by an MVP release-cut line, with the row-level-permissions story flagged as the riskiest bet in Release 2.
-    columns 5
-    space r1c2["1 · Find the data"] r1c3["2 · Build the report"] r1c4["3 · Share it"] r1c5["4 · Trust it"]
-    r2c1["WALKING SKELETON"] r2c2["Search datasets · Preview rows"] r2c3["Pick columns · Add a chart"] r2c4["Send a link"] r2c5["Check freshness"]
-    r3c1["MVP"] r3c2["Keyword search · RPT-101 · 3pt"] r3c3["Table + one chart · RPT-102 · 5pt"] r3c4["Public link · RPT-103 · 2pt"] r3c5["Last-updated stamp · RPT-104 · 1pt"]
-    r4c1["RELEASE CUT"]:5
-    r5c1["RELEASE 2"] r5c2["Saved filters · RPT-110 · 3pt"] space r5c4["Scheduled email · RPT-112 · 5pt"] r5c5["Row-level permissions · RPT-114 ·
-    3pt · RISK"]
-    r6c1["LATER"] r6c2["Natural-language query · RPT-120 ·
-    8pt"] space space r6c5["Alerting on anomalies · RPT-121 ·
-    5pt"]
+flowchart LR
+    accTitle: Reporting, first release · User story map
+    accDescr: User story map for a reporting tool's first release: four narrative activities from finding data to trusting it, walking-skeleton steps beneath each, and three release slices sliced by an MVP release-cut line, with the row-level-permissions story flagged as the riskiest bet in Release 2.
+    subgraph canvas["Reporting, first release · User story map"]
+        subgraph body[" "]
+            find["`**Find the data**
+            ACTIVITY 1`"]:::activity
+            report["`**Build the report**
+            ACTIVITY 2`"]:::activity
+            share["`**Share it**
+            ACTIVITY 3`"]:::activity
+            trust["`**Trust it**
+            ACTIVITY 4`"]:::activity
+            search["Search datasets"]
+            columns["Pick columns"]
+            link["Send a link"]
+            fresh["Check freshness"]
+            preview["Preview rows"]
+            chart["Add a chart"]
+            mvp["MVP"]:::heading
+            mvp@{ shape: text }
+            m1["`**Keyword search**
+            RPT-101 · 3pt`"]
+            m2["`**Table + one chart**
+            RPT-102 · 5pt`"]
+            m3["`**Public link**
+            RPT-103 · 2pt`"]
+            m4["`**Last-updated stamp**
+            RPT-104 · 1pt`"]
+            cutStart[" "]:::ghost
+            cutStart@{ shape: f-circ }
+            cutEnd[" "]:::ghost
+            cutEnd@{ shape: f-circ }
+            release2["RELEASE 2"]:::heading
+            release2@{ shape: text }
+            r1["`**Saved filters**
+            RPT-110 · 3pt`"]
+            r3["`**Scheduled email**
+            RPT-112 · 5pt`"]
+            r4["`**Row-level permissions**
+            RPT-114 · 3pt · RISK`"]:::risk
+            later["LATER"]:::heading
+            later@{ shape: text }
+            l1["`**Natural-language query**
+            RPT-120 · 8pt`"]
+            l4["`**Alerting on anomalies**
+            RPT-121 · 5pt`"]
+        end
+        legend["`□ Story card · *■ Highest risk* · *─ Release cut*`"]:::legend
+    end
+    cutStart ---|RELEASE CUT| cutEnd
+    linkStyle 0 color:#bf4520,stroke:#bf4520,stroke-width:1.5px
 
-    classDef head fill:#e9ebef,stroke:#bfc0c0,color:#2d3142,font-weight:bold
-    class r1c2,r1c3,r1c4,r1c5,r2c1,r3c1,r4c1,r5c1,r6c1 head
-    classDef plain fill:#ffffff,stroke:#4f5d75,color:#2d3142
-    class r2c2,r2c3,r2c4,r2c5,r3c2,r3c3,r3c4,r3c5,r5c2,r5c4,r6c2,r6c5 plain
-    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
-    class r5c5 focal
+    style canvas fill:#f5f5f5,stroke:#dcdde2
+    style body fill:none,stroke:none
+    classDef default fill:#ffffff,stroke:#2d3142,color:#2d3142
+    classDef ghost fill:none,stroke:none,color:transparent
+    classDef heading fill:none,stroke:none,color:#4f5d75
+    classDef legend fill:none,stroke:none,color:#4f5d75
+    classDef activity fill:#e4e5ea,stroke:#4f5d75,color:#2d3142
+    classDef risk fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-dasharray:5 4

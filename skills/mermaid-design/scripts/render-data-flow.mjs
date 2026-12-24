@@ -29,7 +29,7 @@ function parseNodes(source) {
   const pattern = /([\w-]+)(?:\(\["([^"]+)"\]\)|\["([^"]+)"\]|\("([^"]+)"\))/g;
   for (const [, id, stadium, rect, rounded] of source.matchAll(pattern)) {
     const raw = stadium ?? rect ?? rounded;
-    nodes.set(id, raw.split(/\r?\n/).map(line => line.trim()).filter(Boolean));
+    nodes.set(id, raw.replace(/`|\*\*/g, '').split(/\r?\n/).map(line => line.trim()).filter(Boolean));
   }
   return nodes;
 }
@@ -131,9 +131,11 @@ function readDataFlow(source) {
     throw new Error('Data flow requires step headers (r1c2..), role lanes (r2c1..), and cards (r2c2..).');
   }
 
-  const title = source.match(/^title:[ \t]*([^\r\n]+)$/m)?.[1].trim().replace(/^"(.*)"$/, '$1') ?? 'Data flow';
+  const title = source.match(/^title:[ \t]*([^\r\n]+)$/m)?.[1].trim().replace(/^"(.*)"$/, '$1') ??
+    source.match(/^[ \t]*accTitle:[ \t]*([^\r\n]+)$/m)?.[1].trim() ?? 'Data flow';
   const desc = [...source.matchAll(/^[ \t]*%%[ \t]+(?!(?:data-flow-grid|Space tracks)\b)(.+)$/gm)]
-    .map(([, text]) => text.trim()).join(' ') || title;
+    .map(([, text]) => text.trim()).join(' ') ||
+    source.match(/^[ \t]*accDescr:[ \t]*([^\r\n]+)$/m)?.[1].trim() || title;
 
   return { title, desc, steps, lanes, cards, edges };
 }

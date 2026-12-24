@@ -8,6 +8,33 @@
 ---
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    rect.actor { rx: 6px; ry: 6px; filter: none; }
+    rect[name="reader"] { fill: #e4e5ea; }
+    rect[name="cdn"] { fill: #ececec; }
+    rect[name="astro"] { fill: #faeae3; stroke: #bf4520; }
+    rect[name="analytics"] { fill: #f5f5f5; stroke-dasharray: 5 4; }
+    .actor-line { stroke-dasharray: 3 4; stroke: #bfc0c0; }
+    text.actor-box { font-weight: 600; }
+    .messageText { font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace !important; font-size: 11px !important; }
+    text.messageText:nth-of-type(3) { transform: translate(118px, 26px); }
+    rect.rect { stroke: #f5f5f5 !important; stroke-width: 400px; paint-order: stroke; }
+    [data-id="i0"] { stroke: #2e5aa8 !important; }
+    [data-id="i7"] { stroke: #bf4520 !important; stroke-width: 2px; stroke-dasharray: none !important; }
+  sequence:
+    mirrorActors: false
+    bottomMarginAdj: 0
+    rightAngles: true
+    actorFontSize: 13
+    messageFontSize: 11
+    actorMargin: 90
+    width: 160
+    height: 52
+    messageMargin: 38
+    boxMargin: 14
+    diagramMarginX: 10
+    diagramMarginY: 14
   themeVariables:
     background: "#f5f5f5"
     actorBkg: "#ffffff"
@@ -29,10 +56,12 @@ config:
 sequenceDiagram
     accTitle: Article request, cold cache
     accDescr: Sequence diagram showing a cold-cache article request moving from reader and browser through Cloudflare to an Astro origin and analytics beacon.
-    participant reader as Reader · Browser
-    participant cdn as Cloudflare · Pages cache
-    participant astro as Astro Origin · SSR + MDX
-    participant analytics as Analytics · Beacon
+    box rgb(245, 245, 245) Article request, cold cache
+    participant reader as Reader<br/>Browser
+    participant cdn as Cloudflare<br/>Pages cache
+    participant astro as Astro Origin<br/>SSR + MDX
+    participant analytics as Analytics<br/>Beacon · async
+    end
     reader->>+cdn: GET /ARTICLES/SLUG
     cdn->>+astro: CACHE MISS · ORIGIN
     astro->>astro: RENDER MDX

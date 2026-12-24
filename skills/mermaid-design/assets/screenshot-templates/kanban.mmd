@@ -2,6 +2,14 @@
 title: "Platform team board · Kanban"
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .sections .cluster:first-child rect { paint-order: stroke; stroke: #f5f5f5; stroke-width: 6000px; stroke-linecap: square; stroke-linejoin: round; stroke-dasharray: none; stroke-opacity: 1; }
+    .sections .cluster rect { stroke-opacity: 1; }
+    .items .node rect { stroke-width: 1px; }
+    text, span, p { font-size: 13px; }
+  kanban:
+    sectionWidth: 250
   themeVariables:
     background: "#ffffff"
     nodeBorder: "#4f5d75"

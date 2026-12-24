@@ -9,7 +9,17 @@
 title: "CI compute budget · a month of pipeline minutes"
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .nodes .node:first-child rect { paint-order: stroke; stroke: #f5f5f5; stroke-width: 6000px; stroke-linecap: square; stroke-linejoin: round; stroke-dasharray: none; stroke-opacity: 1; }
+    .node-labels text { font-size: 13px; font-weight: 600; paint-order: stroke; stroke: #f5f5f5; stroke-width: 4px; stroke-linejoin: round; }
+    .links path { stroke-opacity: 0.32; mix-blend-mode: normal; }
   sankey:
+    width: 900
+    height: 460
+    nodeWidth: 12
+    nodePadding: 34
+    suffix: " min"
     linkColor: target
     nodeColors:
       "CI minutes": "#2d3142"

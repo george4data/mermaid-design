@@ -1,7 +1,10 @@
 ---
-title: "The week payments went dark"
 config:
   theme: base
+  look: classic
+  layout: grid
+  htmlLabels: false
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
   themeVariables:
     background: "#f5f5f5"
     mainBkg: "#ffffff"
@@ -15,34 +18,151 @@ config:
     edgeLabelBackground: "#f5f5f5"
     clusterBkg: "#f0f0f1"
     clusterBorder: "#bfc0c0"
+  themeCSS: |
+    .node tspan, .edgeLabel tspan, .cluster-label tspan { font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+    .node tspan[font-weight="bold"] { font-family: Geist, Inter, "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 600; }
+    .node tspan.text-outer-tspan { font-size: 14px; }
+    .edgeLabel .label { transform: translate(0, -7px); }
+    .edgeLabel text { text-anchor: middle; paint-order: stroke; stroke: #f5f5f5; stroke-width: 6px; stroke-linejoin: round; }
+    .edgeLabel tspan { font-size: 10px; }
+    .cluster-label tspan { font-size: 10px; letter-spacing: 0.14em; fill: #5a6580; }
+    .legend tspan[font-weight="bold"] { fill: #2e5aa8 !important; font: 11px "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .legend tspan[font-style="italic"] { fill: #bf4520 !important; font-style: normal; }
+    .cluster-label text { transform: translate(0, 8px); }
+    .node rect, .cluster rect { rx: 6px; ry: 6px; }
+    .edge-pattern-dotted { stroke-dasharray: 5 4; }
+  flowchart:
+    diagramPadding: 0
+    padding: 11
+    minNodeWidth: 104
+    wrappingWidth: 1200
+  grid:
+    curve: rounded
+    edgeCornerRadius: 8
+    lineHops: arc
+    columnGap: 6
+    rowGap: 6
+    containerPadding: 0
+    titleGap: 8
+    placements:
+      body: {row: 0, column: 0}
+      legend: {row: 1, column: 0}
+      s1: {row: 0, column: 1}
+      s2: {row: 0, column: 2}
+      s3: {row: 0, column: 3}
+      s4: {row: 0, column: 4}
+      s5: {row: 0, column: 5}
+      s6: {row: 0, column: 6}
+      row1: {row: 1, column: 0, horizontalAlign: right}
+      c11: {row: 1, column: 1}
+      c12: {row: 1, column: 2}
+      c13: {row: 1, column: 3}
+      c14: {row: 1, column: 4}
+      c15: {row: 1, column: 5}
+      c16: {row: 1, column: 6}
+      row2: {row: 2, column: 0, horizontalAlign: right}
+      c21: {row: 2, column: 1}
+      c22: {row: 2, column: 2}
+      c23: {row: 2, column: 3}
+      c24: {row: 2, column: 4}
+      c25: {row: 2, column: 5}
+      c26: {row: 2, column: 6}
+      row3: {row: 3, column: 0, horizontalAlign: right}
+      c31: {row: 3, column: 1}
+      c32: {row: 3, column: 2}
+      c33: {row: 3, column: 3}
+      c34: {row: 3, column: 4}
+      c35: {row: 3, column: 5}
+      c36: {row: 3, column: 6}
+      row4: {row: 4, column: 0, horizontalAlign: right}
+      c41: {row: 4, column: 1}
+      c42: {row: 4, column: 2}
+      c43: {row: 4, column: 3}
+      c44: {row: 4, column: 4}
+      c45: {row: 4, column: 5}
+      c46: {row: 4, column: 6}
+      row5: {row: 5, column: 0, horizontalAlign: right}
+      c51: {row: 5, column: 1}
+      c52: {row: 5, column: 2}
+      c53: {row: 5, column: 3}
+      c54: {row: 5, column: 4}
+      c55: {row: 5, column: 5}
+      c56: {row: 5, column: 6}
 ---
-block
-    %% Heatmap of CI failure rate by service and sprint; payments service spiked to 47% in sprint 4 due to a deploy regression, recovered to 4% by sprint 6; billing carries the highest baseline failure rate at 9% in sprint 3.
-    columns 7
-    r1c1["SERVICE / SPRINT"] r1c2["S1"] r1c3["S2"] r1c4["S3"] r1c5["S4"] r1c6["S5"] r1c7["S6"]
-    r2c1["auth"] r2c2["4%"] r2c3["5%"] r2c4["6%"] r2c5["3%"] r2c6["2%"] r2c7["2%"]
-    r3c1["payments"] r3c2["3%"] r3c3["4%"] r3c4["5%"] r3c5["47% · REGRESSION"] r3c6["6%"] r3c7["4%"]
-    r4c1["api-gateway"] r4c2["2%"] r4c3["3%"] r4c4["4%"] r4c5["2%"] r4c6["1%"] r4c7["1%"]
-    r5c1["billing"] r5c2["5%"] r5c3["7%"] r5c4["9%"] r5c5["6%"] r5c6["4%"] r5c7["3%"]
-    r6c1["notifications"] r6c2["1%"] r6c3["2%"] r6c4["2%"] r6c5["2%"] r6c6["1%"] r6c7["1%"]
+flowchart TB
+    accTitle: The week payments went dark
+    accDescr: Heatmap of CI failure rate by service and sprint; payments service spiked to 47% in sprint 4 due to a deploy regression, recovered to 4% by sprint 6; billing carries the highest baseline failure rate at 9% in sprint 3.
+    subgraph canvas["The week payments went dark"]
+        subgraph body[" "]
+            s1["S1"]:::heading
+            s1@{ shape: text }
+            s2["S2"]:::heading
+            s2@{ shape: text }
+            s3["S3"]:::heading
+            s3@{ shape: text }
+            s4["S4"]:::heading
+            s4@{ shape: text }
+            s5["S5"]:::heading
+            s5@{ shape: text }
+            s6["S6"]:::heading
+            s6@{ shape: text }
+            row1["auth"]:::heading
+            row1@{ shape: text }
+            c11["`**4%**`"]:::heat4
+            c12["`**5%**`"]:::heat5
+            c13["`**6%**`"]:::heat6
+            c14["`**3%**`"]:::heat3
+            c15["`**2%**`"]:::heat2
+            c16["`**2%**`"]:::heat2
+            row2["payments"]:::heading
+            row2@{ shape: text }
+            c21["`**3%**`"]:::heat3
+            c22["`**4%**`"]:::heat4
+            c23["`**5%**`"]:::heat5
+            c24["`**47%**
+            REGRESSION`"]:::hot
+            c25["`**6%**`"]:::heat6
+            c26["`**4%**`"]:::heat4
+            row3["api-gateway"]:::heading
+            row3@{ shape: text }
+            c31["`**2%**`"]:::heat2
+            c32["`**3%**`"]:::heat3
+            c33["`**4%**`"]:::heat4
+            c34["`**2%**`"]:::heat2
+            c35["`**1%**`"]:::heat1
+            c36["`**1%**`"]:::heat1
+            row4["billing"]:::heading
+            row4@{ shape: text }
+            c41["`**5%**`"]:::heat5
+            c42["`**7%**`"]:::heat7
+            c43["`**9%**`"]:::heat9
+            c44["`**6%**`"]:::heat6
+            c45["`**4%**`"]:::heat4
+            c46["`**3%**`"]:::heat3
+            row5["notifications"]:::heading
+            row5@{ shape: text }
+            c51["`**1%**`"]:::heat1
+            c52["`**2%**`"]:::heat2
+            c53["`**2%**`"]:::heat2
+            c54["`**2%**`"]:::heat2
+            c55["`**1%**`"]:::heat1
+            c56["`**1%**`"]:::heat1
+        end
+        legend["`Ink ramp 1–9% failure rate · darker is worse · *■ payments S4, 47%: deploy regression, now fixed*`"]:::legend
+    end
 
-    classDef head fill:#e9ebef,stroke:#bfc0c0,color:#2d3142,font-weight:bold
-    class r1c1,r1c2,r1c3,r1c4,r1c5,r1c6,r1c7,r2c1,r3c1,r4c1,r5c1,r6c1 head
-    classDef heat4 fill:#bbbdc3,stroke:#bfc0c0,color:#2d3142
-    class r2c2,r3c3,r3c7,r4c4,r5c6 heat4
-    classDef heat5 fill:#adafb7,stroke:#bfc0c0,color:#2d3142
-    class r2c3,r3c4,r5c2 heat5
-    classDef heat6 fill:#9fa1ab,stroke:#bfc0c0,color:#2d3142
-    class r2c4,r3c6,r5c5 heat6
-    classDef heat3 fill:#c9cacf,stroke:#bfc0c0,color:#2d3142
-    class r2c5,r3c2,r4c3,r5c7 heat3
-    classDef heat2 fill:#d9dadc,stroke:#bfc0c0,color:#2d3142
-    class r2c6,r2c7,r4c2,r4c5,r6c3,r6c4,r6c5 heat2
-    classDef focal fill:#c75f3f,stroke:#bf4520,color:#111111,stroke-width:2px
-    class r3c5 focal
-    classDef heat1 fill:#e7e7e9,stroke:#bfc0c0,color:#2d3142
-    class r4c6,r4c7,r6c2,r6c6,r6c7 heat1
-    classDef heat7 fill:#8f929f,stroke:#bfc0c0,color:#ffffff
-    class r5c3 heat7
-    classDef heat9 fill:#737686,stroke:#bfc0c0,color:#ffffff
-    class r5c4 heat9
+
+    style canvas fill:#f5f5f5,stroke:#dcdde2
+    style body fill:none,stroke:none
+    classDef default fill:#ffffff,stroke:#2d3142,color:#2d3142
+    classDef heading fill:none,stroke:none,color:#4f5d75
+    classDef legend fill:none,stroke:none,color:#4f5d75
+    classDef hot fill:#c75f3f,stroke:#bf4520,color:#111111
+    classDef heat4 fill:#bbbdc3,stroke:#bbbdc3,color:#2d3142
+    classDef heat5 fill:#adafb7,stroke:#adafb7,color:#2d3142
+    classDef heat6 fill:#9fa1ab,stroke:#9fa1ab,color:#2d3142
+    classDef heat3 fill:#c9cacf,stroke:#c9cacf,color:#2d3142
+    classDef heat2 fill:#d9dadc,stroke:#d9dadc,color:#2d3142
+    classDef heat1 fill:#e7e7e9,stroke:#e7e7e9,color:#2d3142
+    classDef heat7 fill:#8f929f,stroke:#8f929f,color:#ffffff
+    classDef heat9 fill:#737686,stroke:#737686,color:#ffffff

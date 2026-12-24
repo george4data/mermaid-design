@@ -1,7 +1,10 @@
 ---
-title: "Trial to paid — what the customer never sees"
 config:
   theme: base
+  look: classic
+  layout: grid
+  htmlLabels: false
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
   themeVariables:
     background: "#f5f5f5"
     mainBkg: "#ffffff"
@@ -15,22 +18,145 @@ config:
     edgeLabelBackground: "#f5f5f5"
     clusterBkg: "#f0f0f1"
     clusterBorder: "#bfc0c0"
+  themeCSS: |
+    .node tspan, .edgeLabel tspan, .cluster-label tspan { font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+    .node tspan[font-weight="bold"] { font-family: Geist, Inter, "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 600; }
+    .node tspan.text-outer-tspan { font-size: 14px; }
+    .edgeLabel .label { transform: translate(0, -7px); }
+    .edgeLabel text { text-anchor: middle; paint-order: stroke; stroke: #f5f5f5; stroke-width: 6px; stroke-linejoin: round; }
+    .edgeLabel tspan { font-size: 10px; }
+    .cluster-label tspan { font-size: 10px; letter-spacing: 0.14em; fill: #5a6580; }
+    .legend tspan[font-weight="bold"] { fill: #2e5aa8 !important; font: 11px "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .legend tspan[font-style="italic"] { fill: #bf4520 !important; font-style: normal; }
+    .cluster-label text { transform: translate(0, 8px); }
+    .node rect, .cluster rect { rx: 6px; ry: 6px; }
+    .edge-pattern-dotted { stroke-dasharray: 5 4; }
+  flowchart:
+    diagramPadding: 0
+    padding: 11
+    minNodeWidth: 140
+    wrappingWidth: 1200
+  grid:
+    curve: rounded
+    edgeCornerRadius: 8
+    lineHops: false
+    columnGap: 20
+    rowGap: 14
+    containerPadding: 0
+    titleGap: 8
+    placements:
+      body: {row: 0, column: 0}
+      legend: {row: 1, column: 0}
+      s1: {row: 0, column: 1}
+      s2: {row: 0, column: 2}
+      s3: {row: 0, column: 3}
+      s4: {row: 0, column: 4}
+      s5: {row: 0, column: 5}
+      r1: {row: 1, column: 0, horizontalAlign: right}
+      r2: {row: 2, column: 0, horizontalAlign: right}
+      r3: {row: 3, column: 0, horizontalAlign: right}
+      r4: {row: 5, column: 0, horizontalAlign: right}
+      r5: {row: 6, column: 0, horizontalAlign: right}
+      e1: {row: 1, column: 1}
+      e2: {row: 1, column: 2}
+      e3: {row: 1, column: 3}
+      e4: {row: 1, column: 4}
+      e5: {row: 1, column: 5}
+      c1: {row: 2, column: 1}
+      c2: {row: 2, column: 2}
+      c3: {row: 2, column: 3}
+      c4: {row: 2, column: 4}
+      c5: {row: 2, column: 5}
+      f1: {row: 3, column: 1}
+      f2: {row: 3, column: 2}
+      f3: {row: 3, column: 3}
+      f4: {row: 3, column: 4}
+      f5: {row: 3, column: 5}
+      v1: {row: 4, column: 0}
+      v2: {row: 4, column: 6}
+      b1: {row: 5, column: 1}
+      b2: {row: 5, column: 2}
+      b3: {row: 5, column: 3}
+      b4: {row: 5, column: 4}
+      b5: {row: 5, column: 5}
+      p1: {row: 6, column: 1}
+      p2: {row: 6, column: 2}
+      p3: {row: 6, column: 3}
+      p4: {row: 6, column: 4}
+      p5: {row: 6, column: 5}
 ---
-block
-    %% Service blueprint of a trial-to-paid path across five stages, with customer and frontstage actions above a line of visibility and a focal backstage dunning-job timeout under Hit the limit.
-    columns 6
-    space r1c2["1 · Sign up"] r1c3["2 · Activate"] r1c4["3 · Hit the limit"] r1c5["4 · Upgrade"] r1c6["5 · First invoice"]
-    r2c1["EVIDENCE"] r2c2["Welcome email"] r2c3["Product UI"] r2c4["Paywall"] r2c5["Checkout form"] r2c6["PDF invoice"]
-    r3c1["CUSTOMER"] r3c2["Create account"] r3c3["Use product"] r3c4["Retry payment"] r3c5["Pick plan"] r3c6["Read bill"]
-    r4c1["FRONTSTAGE"] r4c2["Welcome"] r4c3["In-app nags"] r4c4["Pay modal"] r4c5["Checkout"] r4c6["Receipt"]
-    r5c1["LINE OF VISIBILITY"]:6
-    r6c1["BACKSTAGE"] r6c2["CRM write"] r6c3["Usage meter"] r6c4["dunning-job timeout · 4h"] r6c5["Tax calc"] r6c6["Ledger"]
-    r7c1["SUPPORT"] r7c2["Email"] r7c3["Analytics"] r7c4["Card processor"] r7c5["—"] r7c6["GL"]
+flowchart TB
+    accTitle: Trial to paid — what the customer never sees
+    accDescr: Service blueprint of a trial-to-paid path across five stages, with customer and frontstage actions above a line of visibility and a focal backstage dunning-job timeout under Hit the limit.
+    subgraph canvas["Trial to paid — what the customer never sees"]
+        subgraph body[" "]
+            s1["`STAGE 1
+            **Sign up**`"]:::heading
+            s1@{ shape: text }
+            s2["`STAGE 2
+            **Activate**`"]:::heading
+            s2@{ shape: text }
+            s3["`STAGE 3
+            **Hit the limit**`"]:::headingFocal
+            s3@{ shape: text }
+            s4["`STAGE 4
+            **Upgrade**`"]:::heading
+            s4@{ shape: text }
+            s5["`STAGE 5
+            **First invoice**`"]:::heading
+            s5@{ shape: text }
+            r1["EVIDENCE"]:::heading
+            r1@{ shape: text }
+            r2["CUSTOMER"]:::heading
+            r2@{ shape: text }
+            r3["FRONTSTAGE"]:::heading
+            r3@{ shape: text }
+            r4["BACKSTAGE"]:::heading
+            r4@{ shape: text }
+            r5["SUPPORT"]:::heading
+            r5@{ shape: text }
+            e1["`**Welcome email**`"]
+            e2["`**Product UI**`"]
+            e3["`**Paywall**`"]
+            e4["`**Checkout form**`"]
+            e5["`**PDF invoice**`"]
+            c1["`**Create account**`"]
+            c2["`**Use product**`"]
+            c3["`**Retry payment**`"]
+            c4["`**Pick plan**`"]
+            c5["`**Read bill**`"]
+            f1["`**Welcome**`"]
+            f2["`**In-app nags**`"]
+            f3["`**Pay modal**`"]
+            f4["`**Checkout**`"]
+            f5["`**Receipt**`"]
+            v1[" "]:::ghost
+            v1@{ shape: f-circ }
+            v2[" "]:::ghost
+            v2@{ shape: f-circ }
+            b1["`**CRM write**`"]:::external
+            b2["`**Usage meter**`"]:::external
+            b3["`**dunning-job**
+            timeout · 4h`"]:::focal
+            b4["`**Tax calc**`"]:::external
+            b5["`**Ledger**`"]:::external
+            p1["`**Email**`"]:::external
+            p2["`**Analytics**`"]:::external
+            p3["`**Card processor**`"]:::external
+            p4["`**—**`"]:::external
+            p5["`**GL**`"]:::external
+        end
+        legend["`□ Visible to the customer · ▤ Backstage / support · *■ Focal cell: timeout* · ─ Line of visibility`"]:::legend
+    end
+    v1 ---|LINE OF VISIBILITY| v2
+    linkStyle 0 stroke:#4f5d75,stroke-width:1.5px
 
-    classDef head fill:#e9ebef,stroke:#bfc0c0,color:#2d3142,font-weight:bold
-    class r1c2,r1c3,r1c4,r1c5,r1c6,r2c1,r3c1,r4c1,r5c1,r6c1,r7c1 head
-    classDef plain fill:#ffffff,stroke:#4f5d75,color:#2d3142
-    class r2c2,r2c3,r2c4,r2c5,r2c6,r3c2,r3c3,r3c4,r3c5,r3c6,r4c2,r4c3,r4c4,r4c5,r4c6,r6c2,r6c3,r6c5,r6c6,r7c2 plain
-    class r7c3,r7c4,r7c5,r7c6 plain
-    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:2px
-    class r6c4 focal
+    style canvas fill:#f5f5f5,stroke:#dcdde2
+    style body fill:none,stroke:none
+    classDef default fill:#ffffff,stroke:#2d3142,color:#2d3142
+    classDef external fill:#e4e5ea,stroke:#4f5d75,color:#2d3142
+    classDef focal fill:#faeae3,stroke:#bf4520,color:#2d3142,stroke-width:1.5px
+    classDef ghost fill:none,stroke:none,color:transparent
+    classDef heading fill:none,stroke:none,color:#4f5d75
+    classDef headingFocal fill:none,stroke:none,color:#bf4520
+    classDef legend fill:none,stroke:none,color:#4f5d75

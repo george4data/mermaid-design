@@ -9,6 +9,19 @@
 title: "Checkout p99 latency · Root-cause fishbone"
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .ishikawa-spine { stroke-width: 1.5px !important; outline: 4000px solid #f5f5f5; }
+    .ishikawa-branch { stroke-width: 1.2px !important; }
+    .ishikawa-head { fill: #faeae3 !important; stroke: #bf4520 !important; stroke-width: 1.5px !important; }
+    .ishikawa-head-label { font-size: 13px !important; }
+    .ishikawa-label-box { stroke-width: 1px !important; }
+    .ishikawa-label.cause { font-size: 12px !important; font-weight: 600; }
+    .ishikawa-label.align { font-size: 11px !important; font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .ishikawa-head-group + .ishikawa-pair .ishikawa-branch ~ .ishikawa-branch { stroke: #bf4520 !important; }
+    .ishikawa-head-group + .ishikawa-pair .ishikawa-branch ~ .ishikawa-branch + .ishikawa-label-group rect { fill: #faeae3 !important; stroke: #bf4520 !important; }
+  ishikawa:
+    diagramPadding: 28
   themeVariables:
     background: "#f5f5f5"
     mainBkg: "#ffffff"
@@ -25,7 +38,7 @@ ishikawa-beta
             canary skipped
             config drift
         DATA
-            index missing on orders.created_at · confirmed root cause
+            index missing on orders.created_at
             table 3x forecast
         RUNTIME
             connection pool cap 20

@@ -54,8 +54,11 @@ test('renders all upstream screenshot templates with the local theme', { timeout
       if (name === 'pyramid') {
         const widths = await inspection.evaluate(svgSource => {
           const doc = new DOMParser().parseFromString(svgSource, 'image/svg+xml');
-          return ['apex', 'guides', 'essays', 'posts'].map(id =>
-            Number(doc.getElementById('pyramid-' + id)?.querySelector('rect')?.getAttribute('width')));
+          return ['apex', 'guides', 'essays', 'posts'].map(id => {
+              const xs = (doc.getElementById('pyramid-' + id)?.querySelector('polygon')?.getAttribute('points') ?? '')
+                .trim().split(/\s+/).map(point => Number(point.split(',')[0]));
+              return Math.max(...xs) - Math.min(...xs);
+            });
         }, svg);
         assert.ok(widths.every((width, index) => width > (widths[index - 1] ?? 0)), widths.join(', '));
       }
@@ -118,7 +121,7 @@ test('renders all upstream screenshot templates with the local theme', { timeout
           const ruleCount = rules.map(endpoints).filter(([start, end]) => Math.abs(start.y - end.y) < 1).length;
           const outlinedLabels = [...document.querySelectorAll('svg g.node > rect')]
             .filter(rect => getComputedStyle(rect).stroke !== 'none')
-            .map(rect => rect.parentElement.textContent.trim());
+            .map(rect => rect.parentElement.textContent.trim()).filter(Boolean);
           return { markerCount: markers.length, segmentCount: ends.length, connections, ruleCount, outlinedLabels };
         });
         assert.equal(markerCount, 5);
@@ -155,11 +158,11 @@ test('renders all upstream screenshot templates with the local theme', { timeout
 
       if (name === 'medallion') {
         const { cards, archiveHeader } = await inspection.evaluate(() => ({
-          cards: [...document.querySelectorAll('g.cluster > rect')].map(rect => {
+          cards: [...document.querySelectorAll('g.tier > rect, g.tierFocal > rect, g.tierArchive > rect')].map(rect => {
             const { y, width, height } = rect.getBBox();
             return { y, width, height };
           }),
-          archiveHeader: getComputedStyle(document.querySelector('g.node.archiveHead > rect')).fill,
+          archiveHeader: getComputedStyle(document.querySelector('g.node.tierHeadArchive > rect')).fill,
         }));
         assert.equal(cards.length, 5);
         for (const dimension of ['y', 'width', 'height']) {

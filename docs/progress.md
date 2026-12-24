@@ -22,3 +22,10 @@ The package engine floor is Node 22.13.0. Execution on that version is pending. 
 ## Next
 
 T05 adds browser readiness and real parser validation to the helper. T06–T10 cover profiles, safe export replacement, icon packs, cloud topology and release evaluation. The optional catalog builder is T11.
+
+## 2026-12-24 · Canvas and connector alignment
+
+- Reworked the 54 screenshot templates against the upstream screenshots. Flow-style templates now share one header, canvas, legend and set of classes, with explicit grid placement and right-angle connectors.
+- Added [canvas and connectors](../skills/mermaid-design/references/canvas.md) so new diagrams can follow the same system.
+- The data flow, medallion and pyramid exports accept the new template structure.
+- Unit, render and package tests passed with Mermaid 12.4.1. The Mermaid version used by GitHub and other Markdown hosts was not checked. A host without `layout: grid` falls back to its default layout.

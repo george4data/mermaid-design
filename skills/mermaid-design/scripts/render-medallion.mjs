@@ -41,7 +41,7 @@ function readMedallion(source) {
   }
 
   const labels = new Map([...source.matchAll(/^[ \t]+([\w-]+)(?:\(\[|\[|\()"([^"]+)"(?:\]\)|\]|\))/gm)]
-    .map(([, id, label]) => [id, label.split(/\r?\n/).map(line => line.trim()).filter(Boolean)]));
+    .map(([, id, label]) => [id, label.replace(/`|\*\*/g, '').split(/\r?\n/).map(line => line.trim()).filter(Boolean)]));
   const lines = (id, minimum = 1) => {
     const label = labels.get(id);
     if (!label || label.length < minimum) throw new Error(`Missing medallion label or lines in ${id}.`);

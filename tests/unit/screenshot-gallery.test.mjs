@@ -49,3 +49,20 @@ test('the gallery and isolated skill catalog cover the same screenshot templates
   const links = [...catalog.matchAll(/\]\(\.\.\/assets\/screenshot-templates\/([\w-]+\.mmd)\)/g)];
   assert.deepEqual(links.map(match => match[1]).sort(), expected);
 });
+
+test('grid templates share one canvas, header, and label system', async () => {
+  const headers = new Map();
+  for (const file of (await readdir(templates)).filter(name => name.endsWith('.mmd'))) {
+    const source = await readFile(new URL(file, templates), 'utf8');
+    assert.match(source, /^  fontFamily: "Geist, /m, file);
+    if (!/^flowchart /m.test(source)) continue;
+    assert.match(source, /^    subgraph canvas\["[^"]+"\]$/m, file);
+    assert.match(source, /^    style canvas fill:#f5f5f5,stroke:#dcdde2$/m, file);
+    const css = source.match(/^  themeCSS: \|\n((?:    .*\n)+)/m)?.[1];
+    assert.ok(css, file);
+    // Mermaid drops the whole stylesheet when it contains a child combinator.
+    assert.doesNotMatch(css, />/, file);
+    headers.set(css, [...(headers.get(css) ?? []), file]);
+  }
+  assert.equal(headers.size, 1, JSON.stringify([...headers.values()]));
+});

@@ -8,6 +8,22 @@
 ---
 config:
   theme: base
+  fontFamily: "Geist, Inter, 'Helvetica Neue', Arial, sans-serif"
+  themeCSS: |
+    .quadrants .quadrant:first-child rect { paint-order: stroke; stroke: #f5f5f5; stroke-width: 6000px; stroke-linecap: square; stroke-linejoin: round; stroke-dasharray: none; stroke-opacity: 1; }
+    .quadrants text, .labels text { font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
+  quadrantChart:
+    chartWidth: 900
+    chartHeight: 480
+    quadrantPadding: 12
+    quadrantLabelFontSize: 11
+    quadrantTextTopPadding: 12
+    xAxisLabelFontSize: 11
+    yAxisLabelFontSize: 11
+    pointLabelFontSize: 12
+    pointTextPadding: 7
+    pointRadius: 5
+    quadrantExternalBorderStrokeWidth: 1
   themeVariables:
     background: "#f5f5f5"
     quadrant1Fill: "#f5f5f5"
@@ -18,7 +34,7 @@ config:
     quadrant2TextFill: "#bf4520"
     quadrant3TextFill: "#4f5d75"
     quadrant4TextFill: "#4f5d75"
-    quadrantPointFill: "#4f5d75"
+    quadrantPointFill: "#2d3142"
     quadrantPointTextFill: "#2d3142"
     quadrantXAxisTextFill: "#4f5d75"
     quadrantYAxisTextFill: "#4f5d75"
