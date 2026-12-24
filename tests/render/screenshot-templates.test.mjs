@@ -74,7 +74,7 @@ test('renders all upstream screenshot templates with the local theme', { timeout
 
       const connectorCount = connectorCounts.get(name);
       const previewDirectory = process.env.MERMAID_UPSTREAM_PREVIEWS;
-      if (connectorCount || previewDirectory || ['fishbone', 'high-level', 'journey', 'venn'].includes(name)) {
+      if (connectorCount || previewDirectory || ['fishbone', 'high-level', 'it-state', 'journey', 'venn'].includes(name)) {
         await inspection.setContent(svg);
       }
 
@@ -100,6 +100,21 @@ test('renders all upstream screenshot templates with the local theme', { timeout
         assert.ok(down.startY < down.endY && up.startY > up.endY);
         assert.ok(Math.abs(down.startX - down.endX) < 1 && Math.abs(up.startX - up.endX) < 1);
         assert.ok(Math.abs(down.startX - up.startX) > 4, 'Storage arrows share a track');
+      }
+
+      if (name === 'high-level' || name === 'it-state') {
+        const { count, gap } = await inspection.evaluate(() => {
+          const sources = [...document.querySelectorAll('path.flowchart-link')]
+            .filter(path => /^(inlet[1-4]|e[1-3])$/.test(path.dataset.id))
+            .map(path => Array.from({ length: Math.floor(path.getTotalLength() / 2) + 1 }, (_, i) => path.getPointAtLength(i * 2)));
+          let gap = Infinity;
+          sources.forEach((points, i) => sources.slice(i + 1).forEach(others => points.forEach(a => others.forEach(b => {
+            gap = Math.min(gap, Math.hypot(a.x - b.x, a.y - b.y));
+          }))));
+          return { count: sources.length, gap };
+        });
+        assert.equal(count, name === 'high-level' ? 4 : 3);
+        assert.ok(gap > 20, `${name} source arrows come within ${gap}px of each other`);
       }
 
       if (name === 'fishbone') {

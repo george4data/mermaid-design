@@ -34,6 +34,7 @@ Write card labels as Markdown strings: a bold name, then short detail lines.
 
 - For a handoff that changes both row and column, wrap one endpoint in an unlabeled group styled `fill:none,stroke:none`. The route becomes a clean elbow with centered ports. Without the group it can land on a card's corner.
 - When several edges reach one card from another group, give them ordered IDs such as `a e1@--> x` and `b e2@--> x`, top to bottom. Ports follow ID order, which avoids crossings.
+- When three or more arrows enter one side of a card, make that card tall enough to leave about 25px between arrowheads, for example by putting its details on separate lines. Closer inlets make the lines cross or run side by side. If they still cross, wrap every second source in an unlabeled group.
 - Leave a group's title empty when arrows must enter from above. A titled group blocks its top side and forces a detour.
 - Label only one direction when two cards have edges both ways. Explain the return line in the legend.
 - Solid lines are calls or main flow, dashed lines are replies, async or exception paths. Rust marks the single focal path, blue marks a cross-boundary or external call.
