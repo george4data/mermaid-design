@@ -52,6 +52,7 @@ test('renders all upstream screenshot templates with the local theme', { timeout
       assert.ok(info.labels > 0);
       assert.equal(info.error, false);
       if (name === 'pyramid') {
+        assert.doesNotMatch(svg, /&lt;b&gt;/, 'bold tags render as markup with the theme file');
         await inspection.setContent(svg);
         const tiers = await inspection.evaluate(() => ['apex', 'guides', 'essays', 'posts'].map(id => {
           const rect = document.querySelector(`#pyramid-${id} rect.label-container`);
