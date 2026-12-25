@@ -4,6 +4,18 @@ Mermaid Design gives agents six core blueprints and 54 editorial-themed Mermaid 
 
 [Browse the six core blueprints](gallery/blueprints/) or [explore the 54 themed templates](gallery/) (each on its own page with a sample LLM prompt).
 
+## Sample diagrams
+
+Each image is a render of an editable Mermaid template. Select one to see its source and a sample prompt.
+
+[![Data platform integration: three sources feed object storage and a query engine, which serve a BI tool, notebooks and a partner API](gallery/previews/dp-integration.png)](gallery/dp-integration.md)
+
+| [Architecture](gallery/architecture.md) | [Swimlane](gallery/swimlane.md) |
+| :---: | :---: |
+| [![Architecture: reader requests pass through Cloudflare to an Astro origin, which reads an MDX bundle and a content CMS](gallery/previews/architecture.png)](gallery/architecture.md) | [![Swimlane: an article moves from author to reviewer to editor, then through build and deploy](gallery/previews/swimlane.png)](gallery/swimlane.md) |
+
+[![Fishbone: causes of a checkout latency incident, with the data branch marked as the confirmed root cause](gallery/previews/fishbone.png)](gallery/fishbone.md)
+
 ## Install
 
 This repository ships native plugin and marketplace manifests for **Claude Code** (`.claude-plugin/`), **OpenAI Codex** (`.codex-plugin/` and `.agents/plugins/`), and **Antigravity** (`plugin.json`), all pointing to [skills/mermaid-design](skills/mermaid-design/).
