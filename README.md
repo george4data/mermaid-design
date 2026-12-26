@@ -1,6 +1,6 @@
 # Mermaid Design
 
-Mermaid Design gives agents six core blueprints and 54 editorial-themed Mermaid templates for editable diagrams. A compact skill entry point routes each request to the shared style guide and the matching blueprint or template. Markdown output stays in complete native Mermaid fences, with optional standalone SVG generators and a read-only static checker.
+Mermaid Design gives agents six core blueprints and 54 editorial-themed Mermaid templates for editable diagrams. New diagrams use the themed gallery style by default. The plain core blueprints are the fallback for unstyled requests and older Mermaid versions. Markdown output stays in complete native Mermaid fences, with optional standalone SVG generators and a read-only static checker.
 
 [Browse the six core blueprints](gallery/blueprints/) or [explore the 54 themed templates](gallery/) (each on its own page with a sample LLM prompt).
 
@@ -76,7 +76,7 @@ npx skills add george4data/mermaid-design
 
 ## Use the skill
 
-For a new view, describe what the reader needs to learn and give the agent the relevant facts (or start from any sample prompt in [gallery/](gallery/)). For a narrow edit, specify the section or block number and the one change to make. For example, “In the order reply diagram below, change the invalid order response from 422 to 400. Preserve the queue acceptance path.” The visible reply and its accessible description both need the update.
+For a new view, describe what the reader needs to learn and give the agent the relevant facts (or start from any sample prompt in [gallery/](gallery/)). You do not need to ask for a theme. For the plain core blueprints, ask for “plain unstyled Mermaid” or name a destination that runs an older Mermaid version. For a narrow edit, specify the section or block number and the one change to make. For example, “In the order reply diagram below, change the invalid order response from 422 to 400. Preserve the queue acceptance path.” The visible reply and its accessible description both need the update.
 
 For authoring and review, an agent and a text editor are enough.
 

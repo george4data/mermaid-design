@@ -1,6 +1,6 @@
 {
   "name": "mermaid-design",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create, edit, review, and export editorial Mermaid diagrams from 6 core blueprints and 54 themed templates, with static Markdown checks and standalone SVG generators.",
   "author": {
     "name": "George Pulinattu",

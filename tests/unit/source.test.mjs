@@ -79,6 +79,12 @@ test('flags unverified syntax and suspicious style without treating them as pars
     .map(issue => [issue.code, issue.severity]), [['SRC002', 'warning']]);
 });
 
+test('accepts formatting in Markdown string labels but flags it in ordinary labels', () => {
+  const codes = label => check('flowchart LR\n    accTitle: Example\n    accDescr: One step.\n    a["' + label + '"]').map(issue => issue.code);
+  assert.deepEqual(codes('`**Caller**`'), []);
+  assert.deepEqual(codes('**Caller**'), ['SRC004']);
+});
+
 test('detects confirmed image nodes and counts quoted inline edge labels at their source location', () => {
   const findings = check([
     'flowchart LR',

@@ -1,5 +1,7 @@
 # Blueprint catalog
 
+These six plain templates are the fallback. Use them when the user asks for plain, minimal or unstyled Mermaid, or when the destination is known to run a version that cannot draw the [gallery templates](screenshot-templates.md). Otherwise start from a gallery template.
+
 Pick by the relationship the reader needs to trace. Honor an explicit grammar when compatible with the destination. These templates use standard shapes and labels for Markdown hosts that support their grammar.
 
 | Blueprint | Reader question and distinguishing cue | Nearest alternative | Grammar | Template |

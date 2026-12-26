@@ -6,7 +6,7 @@ For image conversion, recover the diagram from supplied source or readable evide
 
 ## Static checks
 
-Use `node "<skill>/scripts/mermaid-design.mjs" check PATH [--block N] [--json]` when Node and the locked tools are available. The checker reports actual fence positions, recognizable diagram embeds, accessible metadata and common flow and sequence budgets. It leaves inputs untouched. Treat uncertain media and unsupported constructs as prompts to inspect. Static checks cover documented source patterns. Mermaid parsing, factual review and target display are separate checks.
+Use `node "<skill>/scripts/mermaid-design.mjs" check PATH [--block N] [--json]` when Node and the locked tools are available. The checker reports actual fence positions, recognizable diagram embeds, accessible metadata and common flow and sequence budgets. It leaves inputs untouched. Treat uncertain media and unsupported constructs as prompts to inspect. On gallery templates, expect SRC002 for multi-line labels, and expect DES001 to count headings, line anchors and the legend as nodes. Review the diagram, but do not switch to a plain blueprint to clear these warnings. Static checks cover documented source patterns. Mermaid parsing, factual review and target display are separate checks.
 
 ## Separate exports
 

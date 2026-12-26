@@ -30,3 +30,9 @@ T05 adds browser readiness and real parser validation to the helper. T06–T10 c
 - The data flow, medallion and pyramid exports accept the new template structure.
 - Rebuilt the fishbone as a block diagram with slanted bones, one-line causes and a rectangular effect box.
 - Unit, render and package tests passed with Mermaid 12.4.1. GitHub drew the timeline (block) and swimlane (grid) pages as intended on this date. Other Markdown hosts were not checked. A host without `layout: grid` falls back to its default layout.
+
+## 2026-12-25 · Gallery style by default
+
+- New diagrams now start from the gallery templates. The core blueprints are used only for plain requests and for destinations known to run an older Mermaid version. Before this, an unstated version sent agents to the plain blueprints.
+- Added guidance for sequences and charts, whose `themeCSS` can point at sample data.
+- The static checker no longer warns about bold text inside Markdown string labels.

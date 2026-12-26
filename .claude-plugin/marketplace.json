@@ -12,7 +12,7 @@
       "name": "mermaid-design",
       "source": "./",
       "description": "Create, edit, review, and export editorial Mermaid diagrams from 6 core blueprints and 54 themed templates, with static Markdown checks and standalone SVG generators.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT"
     }
   ]

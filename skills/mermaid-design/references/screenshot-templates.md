@@ -1,6 +1,6 @@
-# Screenshot templates
+# Gallery templates
 
-Use this catalog when asked for a diagram like an upstream screenshot or when the six core blueprints do not fit. Pick the named example and read its standalone source. Preserve the user’s data when adapting it.
+This is the main catalog for new diagrams. Pick the example whose structure fits the reader’s question, whatever its topic, and read its standalone source. Preserve the user’s data when adapting it. Use a plain [core blueprint](blueprints.md) only in the fallback cases listed in [canvas and connectors](canvas.md).
 
 These are editable templates tested with Mermaid 12.4.1. Preview grammars depend on the host. The intended shapes, relationships and chart values are in the Mermaid source. A local renderer can also apply the included [screenshot theme](../assets/screenshot-theme.json).
 

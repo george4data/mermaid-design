@@ -124,7 +124,9 @@ function measureFlow(lines, report) {
         for (const node of chain.nodes) {
           nodes.add(node.id);
           if (node.className) classUses.push({ name: node.className, ids: [node.id], location });
-          if (/<\/?(?:b|strong|em|i|code|br)(?:\s[^>]*)?\/?>|\*\*[^*]+\*\*/i.test(node.label)) {
+          // Mermaid renders formatting inside a Markdown string ("`…`"), so only check the rest of the label.
+          const label = node.label.replace(/"`[^`]*`"/g, '""');
+          if (/<\/?(?:b|strong|em|i|code|br)(?:\s[^>]*)?\/?>|\*\*[^*]+\*\*/i.test(label)) {
             report('SRC004', 'warning', 'A flow label contains formatting that may display literally.',
               'Use plain labels for portable source or inspect the actual display.', location);
           }

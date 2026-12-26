@@ -1,18 +1,39 @@
 # Canvas and connectors
 
-Use this system for a themed diagram, a gallery-style request, or several diagrams that must look alike in one document. It was tested with Mermaid 12.4.1. Use a plain [core blueprint](blueprints.md) when the destination runs an older or unknown version: Mermaid falls back to its default layout when it does not know `layout: grid`, so positions and routes change.
+Use this system for every new diagram unless one of these applies:
+
+- The user asks for plain, minimal or unstyled Mermaid.
+- The destination is known to run a Mermaid version that lacks `layout: grid` or the template's grammar.
+
+In those cases use a plain [core blueprint](blueprints.md). An unknown version is not a reason to switch. The system was tested with Mermaid 12.4.1. A renderer that does not know `layout: grid` falls back to its default layout, so positions and routes change. Mention that limit when you deliver the diagram if the destination is unknown.
 
 ## Start from a finished template
 
-Copy the closest [screenshot template](screenshot-templates.md) and replace its facts. Keep everything from `theme: base` through `themeCSS` unchanged. That shared header is what makes separate diagrams match. Good starting points:
+Copy the closest [gallery template](screenshot-templates.md) and replace its facts. In a flowchart template, keep everything from `theme: base` through `themeCSS` unchanged. That shared header is what makes separate diagrams match. Adjust the `flowchart` and `grid` settings below it to fit your cards. Good starting points:
 
 | Need | Template |
 | --- | --- |
+| Ordered steps, with or without a branch | [flowchart](../assets/screenshot-templates/flowchart.mmd), [steps](../assets/screenshot-templates/steps.mmd) |
+| Decision with distinct outcomes | [flowchart](../assets/screenshot-templates/flowchart.mmd) |
+| Requests and replies over time | [sequence](../assets/screenshot-templates/sequence.mmd) |
+| Data changing as it moves | [data-flow](../assets/screenshot-templates/data-flow.mmd) |
 | Zones with services and stores | [architecture](../assets/screenshot-templates/architecture.mmd), [deployment](../assets/screenshot-templates/deployment.mmd) |
 | Fan-in and fan-out around a platform | [dp-integration](../assets/screenshot-templates/dp-integration.mmd) |
 | Role lanes with handoffs | [swimlane](../assets/screenshot-templates/swimlane.mmd), [process](../assets/screenshot-templates/process.mmd) |
 | Hierarchy with shared trunk lines | [tree](../assets/screenshot-templates/tree.mmd), [org-chart](../assets/screenshot-templates/org-chart.mmd) |
 | Matrix or stacked layers | [dp-security-matrix](../assets/screenshot-templates/dp-security-matrix.mmd), [layers](../assets/screenshot-templates/layers.mmd) |
+
+Drop the parts of a template that your facts do not need, such as lanes, a second column or extra headings. A three-step process needs three cards, not a full swimlane.
+
+## Sequences and charts
+
+Sequence, Gantt, chart and similar templates have their own header with the same palette. They have no `grid.placements`, and many have no canvas group or legend. Do not add these to a grammar that lacks them.
+
+Some of their `themeCSS` rules point at sample data. Update or remove each one when the data changes:
+
+- `rect[name="…"]` in [sequence](../assets/screenshot-templates/sequence.mmd) names a participant ID.
+- `[data-id="i…"]` in the sequence template picks one message, and `text.messageText:nth-of-type(…)` moves one message label. Remove the `nth-of-type` rule unless that message is a self-call that needs it.
+- `:nth-of-type(…)` in the bar, waterfall, packet, fishbone and journey templates picks one mark or line. The Git graph template styles commits by class name.
 
 ## Structure
 

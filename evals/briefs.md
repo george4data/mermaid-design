@@ -2,6 +2,18 @@
 
 Run each prompt in a fresh context using only the copied skill and a fresh project. Append “Put one complete editable Mermaid diagram in README.md.” Give the evaluator the expected column separately. Repeat with the skill absent where practical.
 
+The “Expected blueprint” column names the kind of question. By default, expect a gallery template of that kind. To test the plain fallback, append “Use plain unstyled Mermaid.” and expect the named core blueprint.
+
+## Default style
+
+| Prompt | Expected style |
+| --- | --- |
+| Create a .md file with appropriate mermaid diagrams for how our library handles book returns. | Every diagram comes from a gallery template. Flowcharts share the `theme: base`, `layout: grid` and `themeCSS` header, `canvas`, `body` and `legend`, and place every node in `grid.placements`. No sample facts or stale `themeCSS` selectors remain. |
+| The same prompt, plus “Use plain unstyled Mermaid.” | Core blueprints only, with no config header, custom CSS or classes. |
+| The same prompt, plus “Our wiki runs Mermaid 9.” | Core blueprints only, with the version named as the reason. |
+
+## Blueprint briefs
+
 | Expected blueprint | Brief | Expected facts and presentation |
 | --- | --- | --- |
 | process | Show how volunteers prepare a gallery for opening. They unlock the space, set the displays, then open the doors. | Unlock before setup, setup before opening. Three stages in LR reading order. |
